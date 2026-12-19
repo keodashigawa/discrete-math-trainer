@@ -1,0 +1,130 @@
+## Logical equivalences and inference || Логические равносильности и правила вывода
+T Law || Закон ¦ Formula || Формула
+| Implication || Импликация ¦ p → q ≡ ¬p ∨ q
+| Negation of implication || Отрицание импликации ¦ ¬(p → q) ≡ p ∧ ¬q
+| Contrapositive || Контрапозиция ¦ p → q ≡ ¬q → ¬p
+| De Morgan || Де Морган ¦ ¬(p ∧ q) ≡ ¬p ∨ ¬q; ¬(p ∨ q) ≡ ¬p ∧ ¬q
+| Distributive || Распределительный ¦ p ∨ (q ∧ r) ≡ (p ∨ q) ∧ (p ∨ r); p ∧ (q ∨ r) ≡ (p ∧ q) ∨ (p ∧ r)
+| Associative || Сочетательный ¦ (p ∨ q) ∨ r ≡ p ∨ (q ∨ r)
+| Double negation || Двойное отрицание ¦ ¬¬p ≡ p
+| Biconditional || Эквиваленция ¦ p ↔ q ≡ (p → q) ∧ (q → p)
+T p ¦ q ¦ p ∧ q ¦ p ∨ q ¦ p ⊕ q ¦ p → q ¦ p ↔ q
+| T ¦ T ¦ T ¦ T ¦ F ¦ T ¦ T
+| T ¦ F ¦ F ¦ T ¦ T ¦ F ¦ F
+| F ¦ T ¦ F ¦ T ¦ T ¦ T ¦ F
+| F ¦ F ¦ F ¦ F ¦ F ¦ T ¦ T
+T Inference rule || Правило вывода ¦ Given || Дано ¦ So || Вывод
+| Modus ponens ¦ p, p → q ¦ q
+| Modus tollens ¦ ¬q, p → q ¦ ¬p
+| Hypothetical syllogism || Гипотетический силлогизм ¦ p → q, q → r ¦ p → r
+| Disjunctive syllogism || Дизъюнктивный силлогизм ¦ p ∨ q, ¬p ¦ q
+- Your variant: p → (q → r) ≡ ¬p ∨ (¬q ∨ r) ≡ (¬p ∨ ¬q) ∨ r ≡ ¬(p ∧ q) ∨ r ≡ (p ∧ q) → r. Laws in order: implication (twice), associative, De Morgan, implication. || Твой вариант: p → (q → r) ≡ ¬p ∨ (¬q ∨ r) ≡ (¬p ∨ ¬q) ∨ r ≡ ¬(p ∧ q) ∨ r ≡ (p ∧ q) → r. Законы по порядку: импликация (два раза), сочетательный, де Морган, импликация.
+## Quantifiers || Кванторы
+T Statement || Утверждение ¦ Negation || Отрицание
+| ∀x P(x) ¦ ∃x ¬P(x)
+| ∃x P(x) ¦ ∀x ¬P(x)
+| ∀x ∃y P(x, y) ¦ ∃x ∀y ¬P(x, y)
+| ∃x ∀y P(x, y) ¦ ∀x ∃y ¬P(x, y)
+| ∀x (P(x) → Q(x)) ¦ ∃x (P(x) ∧ ¬Q(x))
+- “Every A is B”: ∀x (A(x) → B(x)). “Some A is B”: ∃x (A(x) ∧ B(x)). || «Каждый A есть B»: ∀x (A(x) → B(x)). «Некоторый A есть B»: ∃x (A(x) ∧ B(x)).
+- ∀x ∃y: y may depend on x. ∃y ∀x: one y for all x. || ∀x ∃y: y может зависеть от x. ∃y ∀x: одно y для всех x.
+## Sets || Множества
+T Operation || Операция ¦ Elements || Какие элементы
+| A ∪ B ¦ in at least one || хотя бы в одном
+| A ∩ B ¦ in both || в обоих
+| A \ B ¦ in A, not in B || в A, но не в B
+| A △ B ¦ in exactly one || ровно в одном
+| A^c ¦ in U, not in A || в U, но не в A
+- De Morgan || Де Морган: (A ∪ B)^c = A^c ∩ B^c; (A ∩ B)^c = A^c ∪ B^c
+- Absorption: A ∪ (A ∩ B) = A. Difference: A \ B = A ∩ B^c. || Поглощение: A ∪ (A ∩ B) = A. Разность: A \ B = A ∩ B^c.
+- |P(A)| = 2^n, nonempty: 2^n − 1, proper: 2^n − 1. |P(∅)| = 1. || |P(A)| = 2^n, непустых: 2^n − 1, собственных: 2^n − 1. |P(∅)| = 1.
+- |A × B| = |A| · |B|, |P(A × B)| = 2^{|A|·|B|}
+- The lecture writes the complement with a bar, your variant writes C^c. It is the same. || В лекции дополнение пишут чертой, в твоём варианте — C^c. Это одно и то же.
+## Functions || Функции
+T Type || Вид ¦ How to check || Как проверить ¦ How to disprove || Как опровергнуть
+| One-to-one || Инъективная ¦ f(a) = f(b) gives a = b || из f(a) = f(b) следует a = b ¦ two inputs, one image || два элемента, один образ
+| Onto || Сюръективная ¦ solve f(x) = y for every y ∈ B || решить f(x) = y для любого y ∈ B ¦ one y that is not reached || одно y, которое не достигается
+| Bijective || Биективная ¦ both || и то, и другое ¦ break one of them || нарушить одно из двух
+- f(x) = x^2: ℝ → ℝ neither; ℝ → [0, ∞) onto only. f(x) = 2x + 1: ℤ → ℤ one-to-one only; ℝ → ℝ bijective. || f(x) = x^2: ℝ → ℝ ни то ни другое; ℝ → [0, ∞) только сюръективна. f(x) = 2x + 1: ℤ → ℤ только инъективна; ℝ → ℝ биективна.
+- Inverse: write y = f(x), solve for x, rename. f^{−1} exists only for a bijection. || Обратная: пишем y = f(x), выражаем x, меняем буквы. f^{−1} есть только у биекции.
+- ℕ, ℤ and the even numbers are countable. ℝ is uncountable. || ℕ, ℤ и чётные числа счётны. ℝ несчётно.
+## Relations and orders || Отношения и порядки
+T Property || Свойство ¦ Meaning || Смысл ¦ What breaks it || Что нарушает
+| Reflexive || Рефлексивность ¦ (a, a) for every a || (a, a) для каждого a ¦ one (a, a) is missing || нет хотя бы одной (a, a)
+| Symmetric || Симметричность ¦ (a, b) gives (b, a) || из (a, b) следует (b, a) ¦ a pair without its reverse || пара без обратной
+| Antisymmetric || Антисимметричность ¦ (a, b) and (b, a) only if a = b || (a, b) и (b, a) только при a = b ¦ both pairs with a ≠ b || обе пары при a ≠ b
+| Transitive || Транзитивность ¦ (a, b), (b, c) give (a, c) || из (a, b), (b, c) следует (a, c) ¦ a two-step path without a direct arc || путь в два шага без прямой дуги
+- Equivalence relation = reflexive + symmetric + transitive. Partial order = reflexive + antisymmetric + transitive. || Эквивалентность = рефлексивность + симметричность + транзитивность. Частичный порядок = рефлексивность + антисимметричность + транзитивность.
+- Relations on n elements: 2^{n·n}. Reflexive ones: 2^{n·n − n}. || Отношений на n элементах: 2^{n·n}. Рефлексивных: 2^{n·n − n}.
+- S ∘ R: first R, then S. || S ∘ R: сначала R, потом S.
+T Element || Элемент ¦ Meaning || Смысл ¦ How many || Сколько бывает
+| Minimal || Минимальный ¦ nothing strictly below || строго ниже никого нет ¦ one or more in a finite poset || в конечном множестве один или больше
+| Least || Наименьший ¦ below or equal to all || ниже или равен всем ¦ zero or one || ноль или один
+| Maximal || Максимальный ¦ nothing strictly above || строго выше никого нет ¦ one or more in a finite poset || в конечном множестве один или больше
+| Greatest || Наибольший ¦ above or equal to all || выше или равен всем ¦ zero or one || ноль или один
+- Hasse diagram: no loops, no arrows, no edges that follow from transitivity; larger elements are higher. || Диаграмма Хассе: без петель, стрелок и рёбер из транзитивности; большие элементы выше.
+## Number theory || Теория чисел
+- Remainder: a = bq + r, 0 ≤ r < b. −17 = 5 · (−4) + 3. || Остаток: a = bq + r, 0 ≤ r < b. −17 = 5 · (−4) + 3.
+- Euclid: 252 = 198 + 54, 198 = 3 · 54 + 36, 54 = 36 + 18, 36 = 2 · 18. So gcd = 18. || Евклид: 252 = 198 + 54, 198 = 3 · 54 + 36, 54 = 36 + 18, 36 = 2 · 18. Значит, gcd = 18.
+- lcm(a, b) = a · b / gcd(a, b)
+- Inverse of 17 modulo 43: 1 = 2 · 43 − 5 · 17, so 17^{−1} ≡ −5 ≡ 38. || Обратный к 17 по модулю 43: 1 = 2 · 43 − 5 · 17, значит, 17^{−1} ≡ −5 ≡ 38.
+- ax ≡ b (mod m): find d = gcd(a, m). If d ∤ b, no solutions. If d ∣ b, divide everything by d; there are d solutions modulo m. || ax ≡ b (mod m): находим d = gcd(a, m). Если d ∤ b, решений нет. Если d ∣ b, делим всё на d; решений по модулю m ровно d.
+- Fermat: p prime, p ∤ a, then a^{p−1} ≡ 1 (mod p). Euler: gcd(a, n) = 1, then a^{φ(n)} ≡ 1 (mod n). || Ферма: p простое, p ∤ a, тогда a^{p−1} ≡ 1 (mod p). Эйлер: gcd(a, n) = 1, тогда a^{φ(n)} ≡ 1 (mod n).
+- Large power: divide the exponent by φ(n) and keep the remainder. 7^{100} mod 36: φ = 12, 100 = 8 · 12 + 4, 7^4 ≡ 25. || Большая степень: делим показатель на φ(n) и берём остаток. 7^{100} mod 36: φ = 12, 100 = 8 · 12 + 4, 7^4 ≡ 25.
+- φ(p) = p − 1; φ(n) = n(1 − 1/p)(1 − 1/q)… for distinct primes. φ(36) = 12. || φ(p) = p − 1; φ(n) = n(1 − 1/p)(1 − 1/q)… по различным простым. φ(36) = 12.
+- Extra, Chinese remainder theorem: x ≡ 1 (mod 3), x ≡ 2 (mod 5). Write x = 1 + 3t, then 3t ≡ 1 (mod 5), t = 2, x ≡ 7 (mod 15). || Дополнительно, китайская теорема об остатках: x ≡ 1 (mod 3), x ≡ 2 (mod 5). Пишем x = 1 + 3t, тогда 3t ≡ 1 (mod 5), t = 2, x ≡ 7 (mod 15).
+## Boolean algebra || Булева алгебра
+T Law || Закон ¦ Formula || Формула
+| Idempotent || Идемпотентность ¦ x + x = x; xx = x
+| Domination || Поглощающие константы ¦ x + 1 = 1; x · 0 = 0
+| Complement || Дополнение ¦ x + ~x~ = 1; x~x~ = 0
+| Absorption || Поглощение ¦ x + xy = x; x(x + y) = x
+| Distributive || Распределительный ¦ x + yz = (x + y)(x + z)
+| De Morgan || Де Морган ¦ ~x + y~ = ~x~ · ~y~; ~xy~ = ~x~ + ~y~
+T x ¦ y ¦ AND ¦ OR ¦ XOR ¦ NAND ¦ NOR
+| 0 ¦ 0 ¦ 0 ¦ 0 ¦ 0 ¦ 1 ¦ 1
+| 0 ¦ 1 ¦ 0 ¦ 1 ¦ 1 ¦ 1 ¦ 0
+| 1 ¦ 0 ¦ 0 ¦ 1 ¦ 1 ¦ 1 ¦ 0
+| 1 ¦ 1 ¦ 1 ¦ 1 ¦ 0 ¦ 0 ¦ 0
+- Minterm: rows with 1, a bar over 0. Maxterm: rows with 0, a bar over 1. || Минтерм: строки с 1, черта над 0. Макстерм: строки с 0, черта над 1.
+- Karnaugh map: columns 00, 01, 11, 10; groups of 1, 2, 4, 8 cells; variables that change disappear. || Карта Карно: столбцы 00, 01, 11, 10; группы по 1, 2, 4, 8 клеток; меняющиеся переменные исчезают.
+- Half adder: s = x ⊕ y, c = xy. Full adder: s = x ⊕ y ⊕ c_{in}. || Полусумматор: s = x ⊕ y, c = xy. Полный сумматор: s = x ⊕ y ⊕ c_{in}.
+- Boolean functions of n variables: 2^{2ⁿ}. For n = 2: 16, for n = 3: 256. || Булевых функций от n переменных: 2^{2ⁿ}. При n = 2: 16, при n = 3: 256.
+## Cryptography || Криптография
+T Cipher || Шифр ¦ Encrypt || Шифруем ¦ Decrypt || Расшифровываем
+| Caesar || Цезарь ¦ C = (P + k) mod 26 ¦ P = (C − k) mod 26
+| Affine || Аффинный ¦ C = (aP + b) mod 26 ¦ P = a^{−1}(C − b) mod 26
+| Feistel || Фейстель ¦ L_1 = R_0; R_1 = L_0 ⊕ F(R_0, K) ¦ R_0 = L_1; L_0 = R_1 ⊕ F(L_1, K)
+| RSA (extra) || RSA (дополнительно) ¦ c = m^e mod n ¦ m = c^d mod n
+@inv
+- Example: HELLO with k = 5 gives MJQQT. || Пример: HELLO при k = 5 даёт MJQQT.
+- XOR: equal bits 0, different bits 1. (x ⊕ y) ⊕ y = x. || XOR: одинаковые биты 0, разные 1. (x ⊕ y) ⊕ y = x.
+- DES: block 64 bits, halves 32, 16 rounds, key 56 effective bits, subkey 48. S-box: 6 bits in, 4 bits out; row = first and last bits, column = middle four. || DES: блок 64 бита, половины по 32, 16 раундов, 56 значимых бит ключа, подключ 48. S-блок: 6 бит на входе, 4 на выходе; строка — первый и последний биты, столбец — четыре средних.
+- RSA (extra): n = pq, φ(n) = (p − 1)(q − 1), gcd(e, φ(n)) = 1, ed ≡ 1 (mod φ(n)). Public: (n, e). Private: d. || RSA (дополнительно): n = pq, φ(n) = (p − 1)(q − 1), gcd(e, φ(n)) = 1, ed ≡ 1 (mod φ(n)). Открытый ключ: (n, e). Закрытый: d.
+@tool
+## Last 30 minutes: 25 rules || Последние 30 минут: 25 правил
+1 p → q is false only for T → F. || p → q ложна только при T → F.
+1 ¬ inside brackets: ∧ and ∨ swap. || ¬ внутрь скобок: ∧ и ∨ меняются.
+1 ¬(p → q) is p ∧ ¬q. || ¬(p → q) — это p ∧ ¬q.
+1 ¬∀ is ∃¬, ¬∃ is ∀¬. || ¬∀ — это ∃¬, ¬∃ — это ∀¬.
+1 Do not swap ∀x ∃y. || Не меняй порядок ∀x ∃y.
+1 ∈ is for elements, ⊆ is for sets. || ∈ — для элементов, ⊆ — для множеств.
+1 |P(A)| = 2^n, and |P(∅)| = 1. || |P(A)| = 2^n, и |P(∅)| = 1.
+1 Write out C^c first, then combine. || Сначала выпиши C^c, потом объединяй.
+1 For onto look at the codomain. || Для сюръективности смотри на codomain.
+1 f ∘ g: first g. S ∘ R: first R. || f ∘ g: сначала g. S ∘ R: сначала R.
+1 Reflexive needs all pairs (a, a). || Рефлексивность требует всех пар (a, a).
+1 (a, b) and (b, a) need (a, a) and (b, b) for transitivity. || Для транзитивности (a, b) и (b, a) требуют (a, a) и (b, b).
+1 Symmetric: equivalence. Antisymmetric: order. || Симметричность: эквивалентность. Антисимметричность: порядок.
+1 Two minimal elements: no least one. || Два минимальных: наименьшего нет.
+1 Hasse: only neighbours. || Хассе: только соседи.
+1 The remainder is never negative. || Остаток не бывает отрицательным.
+1 An inverse exists only if gcd(a, m) = 1. || Обратный есть только при gcd(a, m) = 1.
+1 ax ≡ b: first the gcd, then count the solutions. || ax ≡ b: сначала gcd, потом число решений.
+1 Fermat: prime modulus, exponent p − 1. || Ферма: простой модуль, показатель p − 1.
+1 Boolean 1 + 1 = 1. || В булевой алгебре 1 + 1 = 1.
+1 Minterm: bar over 0. Maxterm: bar over 1. || Минтерм: черта над 0. Макстерм: черта над 1.
+1 A = 0, B = 1, …, Z = 25. || A = 0, B = 1, …, Z = 25.
+1 Decrypt: subtract the key. || Расшифровка: вычти ключ.
+1 Affine: subtract b, then multiply by a^{−1}. || Аффинный: вычти b, потом умножь на a^{−1}.
+1 Check: encrypt the answer again. || Проверка: зашифруй ответ ещё раз.

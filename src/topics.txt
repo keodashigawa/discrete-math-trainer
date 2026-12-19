@@ -1,0 +1,59 @@
+1 | Propositional logic || Логика высказываний | vh
+D Proposition: a sentence that is true or false. Tautology: always true. Contradiction: always false. Contingency: sometimes true. || Высказывание: предложение, которое истинно или ложно. Тавтология: всегда истинна. Противоречие: всегда ложно. Contingency: иногда истинна, иногда ложна.
+F p → q ≡ ¬p ∨ q; ¬(p ∧ q) ≡ ¬p ∨ ¬q; ¬(p → q) ≡ p ∧ ¬q
+X Prove p → (q → r) ≡ (p ∧ q) → r without a truth table (your variant); name the law in each step || Доказать p → (q → r) ≡ (p ∧ q) → r без таблицы (твой вариант); назвать закон в каждом шаге
+M Thinking that F → F is false; mixing the converse and the contrapositive || Думать, что F → F ложно; путать обратную импликацию и контрапозицию
+
+2 | Predicates and quantifiers || Предикаты и кванторы | vh
+D Predicate: a statement with variables. Bound variable: controlled by a quantifier. Free variable: not controlled. || Предикат: утверждение с переменными. Связанная переменная: ею управляет квантор. Свободная: не управляет.
+F ¬∀x P(x) ≡ ∃x ¬P(x); ¬∃x P(x) ≡ ∀x ¬P(x)
+X Negate a nested statement; decide whether it is true on a given domain || Построить отрицание вложенных кванторов; определить истинность на данной области
+M Changing the order of ∀ and ∃; not looking at the domain || Менять местами ∀ и ∃; не смотреть на область
+
+3 | Sets || Множества | vh
+D Subset: A ⊆ B. Power set P(A): all subsets. Complement: A^c = U \ A. || Подмножество: A ⊆ B. Булеан P(A): все подмножества. Дополнение: A^c = U \ A.
+F |P(A)| = 2^n; |A × B| = |A| · |B|; (A ∪ B)^c = A^c ∩ B^c
+X Find the elements of (A \ B) ∪ (C^c ∩ A) (your variant) || Найти элементы (A \ B) ∪ (C^c ∩ A) (твой вариант)
+M Mixing ∈ and ⊆; writing 2^n − 1 for the power set || Путать ∈ и ⊆; писать 2^n − 1 для булеана
+
+4 | Functions || Функции | vh
+D One-to-one: different inputs, different images. Onto: every element of B is an image. Bijective: both. || Инъективная (one-to-one): разные элементы, разные образы. Сюръективная (onto): каждый элемент B — образ. Биективная: и то, и другое.
+F (f ∘ g)(x) = f(g(x)); f^{−1}(f(x)) = x
+X Decide whether f is bijective; find f^{−1} and f ∘ g || Определить, биективна ли f; найти f^{−1} и f ∘ g
+M Ignoring the codomain; composing in the wrong order || Не смотреть на codomain; брать композицию не в том порядке
+
+5 | Relations || Отношения | vh
+D Relation: a subset of A × B. Reflexive, symmetric, antisymmetric, transitive. || Отношение: подмножество A × B. Рефлексивное, симметричное, антисимметричное, транзитивное.
+F Symmetric: M = M^T; transitive: R^2 ⊆ R; relations on A: 2^{n·n} || Симметрично: M = M^T; транзитивно: R^2 ⊆ R; отношений на A: 2^{n·n}
+X Check the four properties of a set of pairs; find S ∘ R; read a matrix or a digraph || Проверить четыре свойства по списку пар; найти S ∘ R; прочитать матрицу или граф
+M Reading “antisymmetric” as “not symmetric”; forgetting (a, a) when R has (a, b) and (b, a) || Понимать «антисимметрично» как «не симметрично»; забывать (a, a), если есть (a, b) и (b, a)
+
+6 | Equivalence relations || Отношения эквивалентности | h
+D Equivalence: reflexive, symmetric, transitive. Class [a]: all elements equivalent to a. Partition: nonempty parts without overlaps that cover A. || Эквивалентность: рефлексивность, симметричность, транзитивность. Класс [a]: все элементы, эквивалентные a. Разбиение: непустые части без пересечений, покрывающие A.
+F [a] = {x ∈ A : x ∼ a}; modulo m there are m classes || [a] = {x ∈ A : x ∼ a}; по модулю m классов ровно m
+X Prove that 3 ∣ (a − b) is an equivalence relation; list the classes || Показать, что 3 ∣ (a − b) — эквивалентность; выписать классы
+M Not checking transitivity; allowing ∅ or overlaps in a partition || Не проверять транзитивность; допускать ∅ или пересечения в разбиении
+
+7 | Partial orders || Частичный порядок | vh
+D Partial order: reflexive, antisymmetric, transitive. Minimal: nothing below. Least: below everything. || Частичный порядок: рефлексивность, антисимметричность, транзитивность. Минимальный: ниже никого нет. Наименьший (least): ниже всех.
+F Under divisibility: sup = lcm, inf = gcd || По делимости: sup = lcm, inf = gcd
+X Draw a Hasse diagram of divisors; find minimal, maximal, least, greatest || Нарисовать диаграмму Хассе для делителей; найти minimal, maximal, least, greatest
+M Calling a minimal element the least one; drawing edges that follow from transitivity || Называть минимальный элемент наименьшим; рисовать рёбра, которые следуют из транзитивности
+
+8 | Number theory || Теория чисел | cr
+D a ≡ b (mod m): m divides a − b. Inverse: a · a^{−1} ≡ 1 (mod m). φ(n): how many numbers from 1 to n are relatively prime to n. || a ≡ b (mod m): m делит a − b. Обратный: a · a^{−1} ≡ 1 (mod m). φ(n): сколько чисел от 1 до n взаимно просты с n.
+F gcd(a, b) = gcd(b, a mod b); a^{p−1} ≡ 1 (mod p); a^{φ(n)} ≡ 1 (mod n)
+X Euclid, inverse by back substitution, ax ≡ b (mod m), a large power modulo m || Евклид, обратный элемент обратным ходом, ax ≡ b (mod m), большая степень по модулю
+M Leaving a negative remainder; losing solutions when gcd(a, m) > 1 || Оставлять отрицательный остаток; терять решения при gcd(a, m) > 1
+
+9 | Boolean algebra || Булева алгебра | h
+D Minterm: product of all variables, equal to 1 in one row. Maxterm: sum of all variables, equal to 0 in one row. || Минтерм: произведение всех переменных, равно 1 в одной строке. Макстерм: сумма всех переменных, равна 0 в одной строке.
+F x + xy = x; x + ~x~y = x + y; ~x + y~ = ~x~ · ~y~
+X Simplify an expression; write the canonical form; use a Karnaugh map || Упростить выражение; записать каноническую форму; применить карту Карно
+M Writing 1 + 1 = 0 or 2; using the minterm rule for maxterms || Писать 1 + 1 = 0 или 2; брать правило минтерма для макстерма
+
+10 | Cryptography || Криптография | cr
+D Plaintext: the original message. Ciphertext: the encrypted one. Symmetric: one shared key. Asymmetric: a public and a private key. || Plaintext: исходный текст. Ciphertext: зашифрованный. Симметричное: один общий ключ. Асимметричное: открытый и закрытый ключи.
+F C = P + k; C = aP + b; P = a^{−1}(C − b) (mod 26)
+X Encrypt and decrypt a word with Caesar and affine ciphers; XOR; one Feistel round || Зашифровать и расшифровать слово (Цезарь, аффинный); XOR; один раунд Фейстеля
+M Adding the key when decrypting; using a instead of a^{−1} || Прибавлять ключ при расшифровке; брать a вместо a^{−1}

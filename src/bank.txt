@@ -1,0 +1,887 @@
+1 B E
+Q Which sentence is a proposition? || Какое предложение является высказыванием?
+= “Toronto is the capital of Canada.” || «Торонто — столица Канады.»
+- “Close the door!” || «Закрой дверь!»
+- “What time is it?” || «Который час?»
+- “x > 5” || «x > 5»
+> A proposition is a declarative sentence that is either true or false. // This one is false, but it is still a proposition. // “x > 5” is a predicate: its truth depends on x. || Высказывание — повествовательное предложение, которое либо истинно, либо ложно. // Это предложение ложно, но всё равно является высказыванием. // «x > 5» — предикат: его истинность зависит от x.
+
+1 B E g
+Q In which case is the implication p → q false? || В каком случае импликация p → q ложна?
+= p is true, q is false || p истинно, q ложно
+- p is false, q is true || p ложно, q истинно
+- p is false, q is false || p ложно, q ложно
+- p is true, q is true || p истинно, q истинно
+> The table of p → q has only one F: the row p = T, q = F. // If p is false, the implication is always true. || В таблице p → q только одно F: строка p = T, q = F. // Если p ложно, импликация всегда истинна.
+
+1 B E g
+Q Which formula is equivalent to p → q? || Какая формула равносильна p → q?
+= ¬p ∨ q
+- p ∨ ¬q
+- ¬p ∧ q
+- q → p
+> Implication law: p → q ≡ ¬p ∨ q. // Both are false only when p = T and q = F. || Закон импликации: p → q ≡ ¬p ∨ q. // Обе формулы ложны только при p = T и q = F.
+? one(lambda o: eqv(o,'p → q'))
+
+1 B M gv
+Q Which formula is equivalent to p → (q → r)? || Какая формула равносильна p → (q → r)?
+= (p ∧ q) → r
+- (p ∨ q) → r
+- (p → q) → r
+- p → (q ∧ r)
+> p → (q → r) ≡ ¬p ∨ (¬q ∨ r) — implication law, twice // ≡ (¬p ∨ ¬q) ∨ r — associative law // ≡ ¬(p ∧ q) ∨ r — De Morgan’s law // ≡ (p ∧ q) → r — implication law || p → (q → r) ≡ ¬p ∨ (¬q ∨ r) — закон импликации, два раза // ≡ (¬p ∨ ¬q) ∨ r — сочетательный закон // ≡ ¬(p ∧ q) ∨ r — закон де Моргана // ≡ (p ∧ q) → r — закон импликации
+? one(lambda o: eqv(o,'p → (q → r)'))
+
+1 B M gv
+Q In the proof of p → (q → r) ≡ (p ∧ q) → r, which law gives the step (¬p ∨ ¬q) ∨ r ≡ ¬(p ∧ q) ∨ r? || В доказательстве p → (q → r) ≡ (p ∧ q) → r какой закон даёт шаг (¬p ∨ ¬q) ∨ r ≡ ¬(p ∧ q) ∨ r?
+= De Morgan’s law || Закон де Моргана
+- Implication law || Закон импликации
+- Distributive law || Распределительный закон
+- Associative law || Сочетательный закон
+> ¬p ∨ ¬q ≡ ¬(p ∧ q) is De Morgan’s law. // The full order is: implication, implication, associative, De Morgan, implication. || ¬p ∨ ¬q ≡ ¬(p ∧ q) — это закон де Моргана. // Полный порядок: импликация, импликация, сочетательный, де Морган, импликация.
+
+1 B M g
+Q Which formula is the negation of p → q? || Какая формула является отрицанием p → q?
+= p ∧ ¬q
+- ¬p → ¬q
+- p → ¬q
+- ¬p ∧ q
+> ¬(p → q) ≡ ¬(¬p ∨ q) ≡ p ∧ ¬q. // The negation of an implication is not an implication. || ¬(p → q) ≡ ¬(¬p ∨ q) ≡ p ∧ ¬q. // Отрицание импликации — не импликация.
+? one(lambda o: eqv(o,'¬(p → q)'))
+
+1 B E
+Q What is a contradiction? || Что такое противоречие?
+= A formula that is false for every assignment || Формула, ложная при любых значениях переменных
+- A formula that is true for every assignment || Формула, истинная при любых значениях переменных
+- A formula that is true in some rows and false in others || Формула, истинная в одних строках и ложная в других
+- A formula that contains a negation || Формула, в которой есть отрицание
+> Always true: tautology. Always false: contradiction. Sometimes true, sometimes false: contingency. // Example: p ∧ ¬p. || Всегда истинна: тавтология. Всегда ложна: противоречие. Иногда истинна, иногда ложна: выполнимая, но не тавтология (contingency). // Пример: p ∧ ¬p.
+
+1 B M
+Q Which formula is a tautology? || Какая формула является тавтологией?
+= (p ∧ (p → q)) → q
+- (p → q) → p
+- (p ∨ q) → (p ∧ q)
+- (q ∧ (p → q)) → p
+> If p and p → q are both true, then q is true. So the formula has no false row. // The last option is false when p = F, q = T. || Если p и p → q истинны, то истинно и q. Поэтому ложных строк нет. // Последний вариант ложен при p = F, q = T.
+? one(lambda o: rows(o)==1)
+
+1 B M
+Q Which set of operators is functionally complete? || Какой набор операций функционально полон?
+= {¬, ∧}
+- {∧, ∨}
+- {∧, →}
+- {∨, ↔}
+> With ¬ and ∧ we get OR: p ∨ q ≡ ¬(¬p ∧ ¬q), and then every other operator. // The other sets cannot express ¬p: when p = T, their result is always T. || Через ¬ и ∧ получаем ИЛИ: p ∨ q ≡ ¬(¬p ∧ ¬q), а затем все остальные операции. // Остальные наборы не могут выразить ¬p: при p = T результат всегда T.
+
+1 B M g
+Q “If it rains, the ground is wet.” Which sentence is the contrapositive? || «Если идёт дождь, то земля мокрая». Какое предложение является контрапозицией?
+= If the ground is not wet, it does not rain. || Если земля не мокрая, то дождя нет.
+- If the ground is wet, it rains. || Если земля мокрая, то идёт дождь.
+- If it does not rain, the ground is not wet. || Если дождя нет, то земля не мокрая.
+- It rains and the ground is not wet. || Идёт дождь, и земля не мокрая.
+> The contrapositive of p → q is ¬q → ¬p, and it is equivalent to p → q. // q → p is the converse, ¬p → ¬q is the inverse: they are not equivalent to p → q. || Контрапозиция p → q — это ¬q → ¬p, она равносильна p → q. // q → p — обратное, ¬p → ¬q — противоположное: они не равносильны p → q.
+
+2 B E g
+Q Which statement is equivalent to ¬∀x P(x)? || Какое утверждение равносильно ¬∀x P(x)?
+= ∃x ¬P(x)
+- ∀x ¬P(x)
+- ¬∃x P(x)
+- ∃x P(x)
+> ¬∀ becomes ∃¬. “Not everyone” means “at least one does not”. || ¬∀ превращается в ∃¬. «Не все» значит «хотя бы один не…».
+
+2 B M g
+Q Which statement is equivalent to ¬∀x ∃y P(x, y)? || Какое утверждение равносильно ¬∀x ∃y P(x, y)?
+= ∃x ∀y ¬P(x, y)
+- ∀x ∃y ¬P(x, y)
+- ∃x ∃y ¬P(x, y)
+- ∀y ∃x ¬P(x, y)
+> Move ¬ from left to right and change every quantifier: // ¬∀x ∃y P ≡ ∃x ¬∃y P ≡ ∃x ∀y ¬P. || Двигаем ¬ слева направо и меняем каждый квантор: // ¬∀x ∃y P ≡ ∃x ¬∃y P ≡ ∃x ∀y ¬P.
+? negq('¬AE', c, W)
+
+2 B M g
+Q Which statement is equivalent to ¬∀x (P(x) → Q(x))? || Какое утверждение равносильно ¬∀x (P(x) → Q(x))?
+= ∃x (P(x) ∧ ¬Q(x))
+- ∃x (P(x) → ¬Q(x))
+- ∀x (P(x) ∧ ¬Q(x))
+- ∃x (¬P(x) ∨ Q(x))
+> ¬∀x becomes ∃x ¬. Then ¬(P → Q) ≡ P ∧ ¬Q. || ¬∀x превращается в ∃x ¬. Затем ¬(P → Q) ≡ P ∧ ¬Q.
+
+2 B E
+Q What is the negation of “Every student passed the exam”? || Какое отрицание у фразы «Каждый студент сдал экзамен»?
+= At least one student did not pass. || Хотя бы один студент не сдал.
+- No student passed. || Ни один студент не сдал.
+- Every student failed. || Все студенты не сдали.
+- At least one student passed. || Хотя бы один студент сдал.
+> ¬∀x P(x) ≡ ∃x ¬P(x). One student who did not pass is enough. || ¬∀x P(x) ≡ ∃x ¬P(x). Достаточно одного студента, который не сдал.
+
+2 B E
+Q In ∃x (x + y = 5), which variable is free? || Какая переменная свободна в ∃x (x + y = 5)?
+= y
+- x
+- x and y || x и y
+- None || Никакая
+> x is bound by ∃x. No quantifier controls y, so y is free. || x связана квантором ∃x. Переменной y не управляет ни один квантор, значит, y свободна.
+
+2 B M g
+Q The domain is all real numbers. Which statement is true? || Область — все действительные числа. Какое утверждение истинно?
+= ∀x ∃y (x + y = 0)
+- ∃y ∀x (x + y = 0)
+- ∀x ∀y (x + y = 0)
+- ∃x (x^2 = −1)
+> For every x take y = −x. // ∃y ∀x needs one y that works for all x, and there is no such y. || Для каждого x берём y = −x. // ∃y ∀x требует одно y для всех x сразу, а такого y нет.
+
+2 B E
+Q ∃x (x^2 = 2). For which domain is it true? || ∃x (x^2 = 2). Для какой области это истинно?
+= Real numbers || Действительные числа
+- Integers || Целые числа
+- Positive integers || Положительные целые числа
+- Even integers || Чётные целые числа
+> x = √2 is real, but it is not an integer. The truth value depends on the domain. || x = √2 действительное, но не целое. Истинность зависит от области.
+
+3 B E g
+Q A = {0, 1, {1}}. Which statement is FALSE? || A = {0, 1, {1}}. Какое утверждение ЛОЖНО?
+= {0} ∈ A
+- {1} ∈ A
+- {1} ⊆ A
+- 1 ∈ A
+> The elements of A are 0, 1 and the set {1}. // {0} is not one of them, so {0} ∈ A is false, but {0} ⊆ A is true. || Элементы A: 0, 1 и множество {1}. // {0} среди них нет, поэтому {0} ∈ A ложно, а {0} ⊆ A истинно.
+
+3 B E g
+Q Which set is P({a, b})? || Чему равно P({a, b})?
+= {∅, {a}, {b}, {a, b}}
+- {{a}, {b}, {a, b}}
+- {∅, a, b, {a, b}}
+- {a, b, ∅}
+> The power set contains all subsets: 2^2 = 4 of them. // ∅ and the whole set are always included. Its members are sets, not the letters themselves. || Булеан содержит все подмножества: их 2^2 = 4. // ∅ и само множество входят всегда. Элементы булеана — множества, а не сами буквы.
+
+3 B M
+Q Which set is equal to (A ∪ B)^c? || Какое множество равно (A ∪ B)^c?
+= A^c ∩ B^c
+- A^c ∪ B^c
+- (A ∩ B)^c
+- A ∩ B
+> De Morgan’s law: x is outside the union when it is outside A and outside B. || Закон де Моргана: x вне объединения, когда он вне A и вне B.
+
+3 B M
+Q Which set is equal to A \ (B ∪ C)? || Какое множество равно A \ (B ∪ C)?
+= (A \ B) ∩ (A \ C)
+- (A \ B) ∪ (A \ C)
+- (A \ B) ∪ C
+- A \ (B ∩ C)
+> x ∈ A, x ∉ B and x ∉ C. So x is in both A \ B and A \ C. || x ∈ A, x ∉ B и x ∉ C. Значит, x лежит и в A \ B, и в A \ C.
+? one(lambda o: seteq(o,'A \\ (B ∪ C)'))
+
+3 B M
+Q Which formula is the symmetric difference A △ B? || Какая формула задаёт симметрическую разность A △ B?
+= (A \ B) ∪ (B \ A)
+- (A \ B) ∩ (B \ A)
+- (A ∪ B)^c
+- A ∪ (B \ A)
+> A △ B holds elements that are in exactly one of the sets: // (A \ B) ∪ (B \ A) = (A ∪ B) \ (A ∩ B). || A △ B содержит элементы ровно одного из множеств: // (A \ B) ∪ (B \ A) = (A ∪ B) \ (A ∩ B).
+? one(lambda o: seteq(o,'(A ∪ B) \\ (A ∩ B)'))
+
+4 B E g
+Q When is a function f : A → B one-to-one (injective)? || Когда функция f : A → B инъективна (one-to-one)?
+= When f(a) = f(b) implies a = b || Когда из f(a) = f(b) следует a = b
+- When every element of B is an image || Когда каждый элемент B является образом
+- When a = b implies f(a) = f(b) || Когда из a = b следует f(a) = f(b)
+- When A and B have the same size || Когда A и B одного размера
+> Different inputs must have different images. // “a = b implies f(a) = f(b)” is true for every function. || Разные элементы должны иметь разные образы. // «Из a = b следует f(a) = f(b)» верно для любой функции.
+
+4 B M g
+Q f(x) = x^2 with f : ℝ → [0, ∞). Which statement is true? || f(x) = x^2, f : ℝ → [0, ∞). Какое утверждение верно?
+= Onto, but not one-to-one || Сюръективна, но не инъективна
+- One-to-one, but not onto || Инъективна, но не сюръективна
+- Bijective || Биективна
+- Neither one-to-one nor onto || Не инъективна и не сюръективна
+> f(2) = f(−2) = 4, so it is not one-to-one. // Every b ≥ 0 is the image of √b, so it is onto. // With codomain ℝ it would not be onto. || f(2) = f(−2) = 4, значит, не инъективна. // Каждое b ≥ 0 — образ числа √b, значит, сюръективна. // Если бы codomain был ℝ, сюръективности не было бы.
+
+4 B M g
+Q f : ℤ → ℤ, f(x) = 2x + 1. Which statement is true? || f : ℤ → ℤ, f(x) = 2x + 1. Какое утверждение верно?
+= One-to-one, but not onto || Инъективна, но не сюръективна
+- Onto, but not one-to-one || Сюръективна, но не инъективна
+- Bijective || Биективна
+- Neither one-to-one nor onto || Не инъективна и не сюръективна
+> 2a + 1 = 2b + 1 gives a = b: one-to-one. // All values are odd, so 4 is never reached: not onto. // On ℝ the same formula would be bijective. || 2a + 1 = 2b + 1 даёт a = b: инъективна. // Все значения нечётные, число 4 не достигается: не сюръективна. // На ℝ та же формула была бы биекцией.
+
+4 B E
+Q Which function has an inverse function f^{−1} : B → A? || У какой функции есть обратная функция f^{−1} : B → A?
+= Only a bijective function || Только у биективной
+- Every one-to-one function || У любой инъективной
+- Every onto function || У любой сюръективной
+- Every function || У любой функции
+> The inverse must give exactly one a for every b ∈ B. // Onto: such a exists. One-to-one: it is only one. || Обратная функция должна давать ровно одно a для каждого b ∈ B. // Сюръективность: такое a есть. Инъективность: оно одно.
+
+4 B E
+Q Which set is uncountable? || Какое множество несчётно?
+= ℝ, the real numbers || ℝ, действительные числа
+- ℤ, the integers || ℤ, целые числа
+- The even positive integers || Чётные положительные числа
+- ℕ, the natural numbers || ℕ, натуральные числа
+> A set is countably infinite if there is a bijection with ℕ. // For the even numbers f(n) = 2n works. For ℝ there is no such bijection. || Множество счётно, если есть биекция с ℕ. // Для чётных чисел подходит f(n) = 2n. Для ℝ такой биекции нет.
+
+5 B E g
+Q When is a relation R on A antisymmetric? || Когда отношение R на A антисимметрично?
+= When a R b and b R a imply a = b || Когда из a R b и b R a следует a = b
+- When a R b implies b R a || Когда из a R b следует b R a
+- When a R a for no element a || Когда a R a не выполняется ни для одного a
+- When R is not symmetric || Когда R не симметрично
+> Two different elements cannot be related in both directions. Pairs (a, a) are allowed. // “Antisymmetric” does not mean “not symmetric”. || Два разных элемента не могут быть связаны в обе стороны. Пары (a, a) разрешены. // «Антисимметрично» не значит «не симметрично».
+
+5 B M g
+Q What is true about the relation “a divides b” on the positive integers? || Что верно для отношения «a делит b» на положительных целых числах?
+= Reflexive, antisymmetric, transitive || Рефлексивно, антисимметрично, транзитивно
+- Reflexive, symmetric, transitive || Рефлексивно, симметрично, транзитивно
+- Antisymmetric and transitive, but not reflexive || Антисимметрично и транзитивно, но не рефлексивно
+- Reflexive and antisymmetric, but not transitive || Рефлексивно и антисимметрично, но не транзитивно
+> a ∣ a. If a ∣ b and b ∣ a, then a = b for positive numbers. If a ∣ b and b ∣ c, then a ∣ c. // Not symmetric: 2 ∣ 4, but 4 ∤ 2. || a ∣ a. Если a ∣ b и b ∣ a, то a = b для положительных чисел. Если a ∣ b и b ∣ c, то a ∣ c. // Не симметрично: 2 ∣ 4, но 4 ∤ 2.
+
+5 B E
+Q How do you see in the matrix M_R that R is symmetric? || Как по матрице M_R увидеть, что R симметрично?
+= The matrix equals its transpose || Матрица равна своей транспонированной
+- All entries on the main diagonal are 1 || На главной диагонали все 1
+- All entries on the main diagonal are 0 || На главной диагонали все 0
+- Every row has exactly one 1 || В каждой строке ровно одна 1
+> Symmetric: m_{ij} = m_{ji}, so M = M^T. // All 1s on the diagonal mean reflexive. || Симметричность: m_{ij} = m_{ji}, то есть M = M^T. // Все 1 на диагонали — это рефлексивность.
+
+5 B M
+Q In the directed graph of R there are arcs 1 → 2 and 2 → 3. Which arc must exist if R is transitive? || В графе R есть дуги 1 → 2 и 2 → 3. Какая дуга обязана быть, если R транзитивно?
+= 1 → 3
+- 3 → 1
+- 2 → 1
+- 1 → 1
+> Transitive: a R b and b R c imply a R c. Every two-step path needs a direct arc. || Транзитивность: из a R b и b R c следует a R c. Для каждого пути в два шага нужна прямая дуга.
+
+5 B M
+Q When is R a function from A to B? || Когда отношение R из A в B является функцией?
+= When each a ∈ A is related to exactly one b ∈ B || Когда каждый a ∈ A связан ровно с одним b ∈ B
+- When each b ∈ B is related to exactly one a ∈ A || Когда каждый b ∈ B связан ровно с одним a ∈ A
+- When R contains at least one pair || Когда в R есть хотя бы одна пара
+- When R = A × B || Когда R = A × B
+> Every function is a relation, but not every relation is a function. || Каждая функция — отношение, но не каждое отношение — функция.
+
+6 B E g
+Q Which three properties make an equivalence relation? || Какие три свойства задают отношение эквивалентности?
+= Reflexive, symmetric, transitive || Рефлексивность, симметричность, транзитивность
+- Reflexive, antisymmetric, transitive || Рефлексивность, антисимметричность, транзитивность
+- Irreflexive, symmetric, transitive || Иррефлексивность, симметричность, транзитивность
+- Reflexive, symmetric, antisymmetric || Рефлексивность, симметричность, антисимметричность
+> Equivalence uses symmetry. A partial order uses antisymmetry. || Эквивалентность — симметричность. Частичный порядок — антисимметричность.
+
+6 B M g
+Q Which relation on ℤ is an equivalence relation? || Какое отношение на ℤ является отношением эквивалентности?
+= a ∼ b if 3 ∣ (a − b) || a ∼ b, если 3 ∣ (a − b)
+- a ∼ b if a ≤ b || a ∼ b, если a ≤ b
+- a ∼ b if |a − b| ≤ 1 || a ∼ b, если |a − b| ≤ 1
+- a ∼ b if a ≠ b || a ∼ b, если a ≠ b
+> Equal remainders modulo 3: all three properties hold. // ≤ is not symmetric; |a − b| ≤ 1 is not transitive (0, 1, 2); ≠ is not reflexive. || Одинаковые остатки по модулю 3: все три свойства выполнены. // ≤ не симметрично; |a − b| ≤ 1 не транзитивно (0, 1, 2); ≠ не рефлексивно.
+
+6 B M g
+Q What is true about two equivalence classes [a] and [b]? || Что верно для двух классов эквивалентности [a] и [b]?
+= They are equal or disjoint || Они равны или не пересекаются
+- They always have a common element || У них всегда есть общий элемент
+- They always have the same number of elements || В них всегда поровну элементов
+- They can partly overlap || Они могут частично пересекаться
+> If the classes share one element, transitivity makes them equal. So the classes form a partition of A. || Если у классов есть общий элемент, по транзитивности они равны. Поэтому классы образуют разбиение A.
+
+6 B E
+Q A = {1, 2, 3, 4, 5}. Which family is a partition of A? || A = {1, 2, 3, 4, 5}. Какое семейство является разбиением A?
+= {{1, 3}, {2, 5}, {4}}
+- {{1, 2}, {2, 3}, {4, 5}}
+- {{1, 3}, {2, 5}}
+- {{1, 2, 3}, {4, 5}, ∅}
+> The parts must be nonempty, must not overlap and must cover all of A. // Second: 2 is repeated. Third: 4 is missing. Fourth: ∅ is not allowed. || Части должны быть непустыми, не пересекаться и покрывать всё A. // Ошибки в других вариантах: 2 повторяется; нет 4; есть ∅.
+
+7 B E g
+Q Which properties make a partial order? || Какие свойства задают частичный порядок?
+= Reflexive, antisymmetric, transitive || Рефлексивность, антисимметричность, транзитивность
+- Reflexive, symmetric, transitive || Рефлексивность, симметричность, транзитивность
+- Irreflexive, antisymmetric, transitive || Иррефлексивность, антисимметричность, транзитивность
+- Symmetric, antisymmetric, transitive || Симметричность, антисимметричность, транзитивность
+> Examples: ≤ on ℤ, ⊆ on P(S), divisibility on positive integers. // The irreflexive version is a strict order (<). || Примеры: ≤ на ℤ, ⊆ на P(S), делимость на положительных числах. // Иррефлексивный вариант — это строгий порядок (<).
+
+7 B M g
+Q What is the difference between a minimal and a least element? || Чем минимальный элемент отличается от наименьшего (least)?
+= Minimal: nothing is below it. Least: it is below every element. || Минимальный: ниже него никого нет. Наименьший: он ниже всех элементов.
+- Minimal: it is below every element. Least: nothing is below it. || Минимальный: он ниже всех элементов. Наименьший: ниже него никого нет.
+- There is no difference || Разницы нет
+- A poset can have many least elements but only one minimal || Наименьших может быть много, а минимальный только один
+> In {2, 3, 4, 9} with divisibility, 2 and 3 are minimal, but there is no least element. // A least element, if it exists, is unique. || В {2, 3, 4, 9} с делимостью 2 и 3 минимальные, а наименьшего нет. // Наименьший, если он есть, единственный.
+
+7 B E
+Q What is removed when you draw a Hasse diagram? || Что убирают, когда рисуют диаграмму Хассе?
+= Loops, arrows and edges implied by transitivity || Петли, стрелки и рёбра, которые следуют из транзитивности
+- All minimal elements || Все минимальные элементы
+- Edges between neighbouring elements || Рёбра между соседними элементами
+- Incomparable elements || Несравнимые элементы
+> Only cover pairs stay: b covers a if nothing lies strictly between them. Larger elements are drawn higher. || Остаются только соседние пары: b покрывает a, если между ними ничего нет. Большие элементы рисуют выше.
+
+7 B E
+Q Which pair is incomparable under divisibility? || Какая пара несравнима по делимости?
+= 4 and 6 || 4 и 6
+- 3 and 12 || 3 и 12
+- 5 and 5 || 5 и 5
+- 1 and 7 || 1 и 7
+> 4 ∤ 6 and 6 ∤ 4. In the other pairs one number divides the other. || 4 ∤ 6 и 6 ∤ 4. В остальных парах одно число делит другое.
+
+7 B M
+Q Which poset is a total order? || Какое частично упорядоченное множество линейно (total order)?
+= (ℤ, ≤)
+- (P({a, b}), ⊆)
+- ({1, 2, 3, 6}, ∣)
+- (ℤ^+, ∣)
+> In a total order every two elements are comparable. // {a} and {b} are incomparable; 2 and 3 are incomparable under divisibility. || В линейном порядке любые два элемента сравнимы. // {a} и {b} несравнимы; 2 и 3 несравнимы по делимости.
+
+7 B M
+Q Which pair is larger in lexicographic order than (2, 5)? || Какая пара больше (2, 5) в лексикографическом порядке?
+= (3, 1)
+- (2, 4)
+- (1, 100)
+- (2, 5)
+> Compare the first components: 3 > 2, so (3, 1) is larger. The second component matters only if the first ones are equal. || Сначала сравниваем первые числа: 3 > 2, поэтому (3, 1) больше. Вторые числа важны, только если первые равны.
+
+8 B E g
+Q When does a have an inverse modulo m? || Когда у a есть обратный элемент по модулю m?
+= When gcd(a, m) = 1 || Когда gcd(a, m) = 1
+- When a < m || Когда a < m
+- When a is prime || Когда a простое
+- When a divides m || Когда a делит m
+> Bézout: as + mt = 1, so as ≡ 1 (mod m). // If gcd(a, m) > 1, the number 1 cannot be obtained. || Безу: as + mt = 1, значит, as ≡ 1 (mod m). // Если gcd(a, m) > 1, единицу получить нельзя.
+
+8 B E
+Q What does a ≡ b (mod m) mean? || Что значит a ≡ b (mod m)?
+= m divides a − b || m делит a − b
+- a − b divides m || a − b делит m
+- a = b
+- m divides a + b || m делит a + b
+> a and b have the same remainder modulo m. Example: 29 ≡ 5 (mod 12), because 12 ∣ 24. || У a и b одинаковый остаток по модулю m. Пример: 29 ≡ 5 (mod 12), потому что 12 ∣ 24.
+
+8 B M
+Q 3a ≡ 3b (mod 10). May we cancel 3? || 3a ≡ 3b (mod 10). Можно ли сократить на 3?
+= Yes, because gcd(3, 10) = 1 || Да, потому что gcd(3, 10) = 1
+- Yes, any nonzero number can be cancelled || Да, на любое ненулевое число можно сократить
+- No, cancelling is never allowed || Нет, сокращать нельзя никогда
+- No, because 10 is not prime || Нет, потому что 10 не простое
+> Cancelling c keeps the modulus only if gcd(c, m) = 1. // Counterexample: 2·1 ≡ 2·4 (mod 6), but 1 ≢ 4 (mod 6). || Сокращать на c, не меняя модуль, можно только при gcd(c, m) = 1. // Контрпример: 2·1 ≡ 2·4 (mod 6), но 1 ≢ 4 (mod 6).
+
+8 B E
+Q Which number is prime? || Какое число простое?
+= 97
+- 91
+- 1
+- 221
+> √97 < 10, and 2, 3, 5, 7 do not divide 97. // 91 = 7·13, 221 = 13·17. The number 1 is neither prime nor composite. || √97 < 10, и 2, 3, 5, 7 не делят 97. // 91 = 7·13, 221 = 13·17. Число 1 не простое и не составное.
+
+9 B E
+Q Which Boolean identity is correct? || Какое тождество булевой алгебры верно?
+= x + x = x
+- x + x = 2x
+- x + 1 = x
+- x · 0 = x
+> Idempotent law. Here + is OR: 1 + 1 = 1. // x + 1 = 1 and x · 0 = 0. || Закон идемпотентности. Здесь + — это ИЛИ: 1 + 1 = 1. // x + 1 = 1 и x · 0 = 0.
+
+9 B E g
+Q Which expression is equal to ~x + y~? || Какое выражение равно ~x + y~?
+= ~x~ · ~y~
+- ~x~ + ~y~
+- ~x · y~
+- x · y
+> De Morgan’s law: the bar is split and OR becomes AND. || Закон де Моргана: черта разделяется, ИЛИ превращается в И.
+? one(lambda o: beq(o,'~x + y~'))
+
+9 B M
+Q Why are the columns of a Karnaugh map ordered 00, 01, 11, 10? || Почему столбцы карты Карно идут в порядке 00, 01, 11, 10?
+= Neighbouring cells must differ in exactly one bit || Соседние клетки должны отличаться ровно в одном бите
+- The numbers must grow from left to right || Числа должны расти слева направо
+- It makes the table smaller || Так таблица становится меньше
+- The last column must be empty || Последний столбец должен быть пустым
+> This is Gray code. 01 and 10 differ in two bits, so they cannot be neighbours. || Это код Грея. 01 и 10 отличаются в двух битах, поэтому стоять рядом не могут.
+
+9 B M
+Q Which gate alone is functionally complete? || Какой элемент в одиночку функционально полон?
+= NAND
+- AND
+- OR
+- XOR
+> With NAND: ~x~ = x ↑ x and xy = (x ↑ y) ↑ (x ↑ y). NOR is also complete. || Через NAND: ~x~ = x ↑ x и xy = (x ↑ y) ↑ (x ↑ y). NOR тоже функционально полон.
+
+10 B E g
+Q What is the difference between symmetric and asymmetric encryption? || Чем симметричное шифрование отличается от асимметричного?
+= Symmetric: one shared secret key. Asymmetric: a public and a private key. || Симметричное: один общий секретный ключ. Асимметричное: открытый и закрытый ключи.
+- Symmetric: a public and a private key. Asymmetric: one shared key. || Симметричное: открытый и закрытый ключи. Асимметричное: один общий ключ.
+- Symmetric works only with letters, asymmetric only with numbers || Симметричное работает только с буквами, асимметричное только с числами
+- Symmetric ciphers have no key || У симметричных шифров нет ключа
+> Caesar, affine cipher and DES are symmetric. RSA is asymmetric. || Цезарь, аффинный шифр и DES симметричные. RSA асимметричный.
+
+10 B E g
+Q Which condition must a satisfy in the affine cipher E(x) = ax + b (mod 26)? || Какому условию должно удовлетворять a в аффинном шифре E(x) = ax + b (mod 26)?
+= gcd(a, 26) = 1
+- gcd(b, 26) = 1
+- a is even || a чётное
+- a < b
+> Without it a has no inverse, and two letters get the same code. For a = 2, x and x + 13 coincide. || Иначе у a нет обратного, и две буквы получают одинаковый код. При a = 2 совпадают x и x + 13.
+
+10 B M
+Q In a Feistel round L_i = R_{i−1} and R_i = L_{i−1} ⊕ F(R_{i−1}, K_i). Must F be invertible? || В раунде Фейстеля L_i = R_{i−1} и R_i = L_{i−1} ⊕ F(R_{i−1}, K_i). Должна ли F быть обратимой?
+= No, the round is invertible for any F || Нет, раунд обратим при любой F
+- Yes, otherwise decryption is impossible || Да, иначе расшифровать нельзя
+- Only in the last round || Только в последнем раунде
+- Only if the key is 64 bits long || Только если ключ длиной 64 бита
+> R_{i−1} = L_i and L_{i−1} = R_i ⊕ F(L_i, K_i). We compute the same F again, and the XOR cancels it. || R_{i−1} = L_i и L_{i−1} = R_i ⊕ F(L_i, K_i). Мы ещё раз считаем ту же F, и XOR её убирает.
+
+10 B E
+Q Which parameters does DES have? || Какие параметры у DES?
+= 64-bit block, 56 effective key bits, 16 rounds || Блок 64 бита, 56 значимых бит ключа, 16 раундов
+- 56-bit block, 64 effective key bits, 16 rounds || Блок 56 бит, 64 значимых бита ключа, 16 раундов
+- 64-bit block, 48 effective key bits, 8 rounds || Блок 64 бита, 48 значимых бит ключа, 8 раундов
+- 128-bit block, 56 effective key bits, 10 rounds || Блок 128 бит, 56 значимых бит ключа, 10 раундов
+> The stored key has 64 bits, but 8 of them are parity bits. Each round uses a 48-bit subkey. || Ключ хранится как 64 бита, но 8 из них — биты чётности. В каждом раунде используется подключ 48 бит.
+
+10 B E x
+Q Which numbers are secret in RSA? || Какие числа в RSA секретные?
+= p, q and d || p, q и d
+- n and e || n и e
+- Only e || Только e
+- n, e and d || n, e и d
+> The public key is (n, e). Whoever knows p and q can find φ(n) and then d. || Открытый ключ — (n, e). Кто знает p и q, найдёт φ(n), а потом d.
+
+1 T M
+Q p is false and q is false. What is the value of p → q? || p ложно и q ложно. Чему равно p → q?
+= True || Истина
+- False || Ложь
+- It cannot be determined || Определить нельзя
+- It depends on ¬p || Зависит от ¬p
+> F → F = T. An implication is false only for T → F. || F → F = T. Импликация ложна только при T → F.
+~ “Both are false, so the result is false” feels natural. || Кажется естественным: «оба ложны, значит, и результат ложный».
+! If the left side is false, the implication is true. || Если левая часть ложна, импликация истинна.
+
+1 T M
+Q Which formula is the negation of p ∧ q? || Какая формула является отрицанием p ∧ q?
+= ¬p ∨ ¬q
+- ¬p ∧ ¬q
+- p ∨ q
+- ¬p ∨ q
+> De Morgan: ¬(p ∧ q) ≡ ¬p ∨ ¬q. “Not both” means that at least one is false. || Де Морган: ¬(p ∧ q) ≡ ¬p ∨ ¬q. «Не оба» значит, что хотя бы одно ложно.
+~ Students put ¬ on both letters and forget to change ∧ to ∨. || Ставят ¬ перед обеими буквами и забывают поменять ∧ на ∨.
+! When ¬ goes inside the brackets, ∧ and ∨ swap. || Когда ¬ входит в скобки, ∧ и ∨ меняются местами.
+? one(lambda o: eqv(o,'¬(p ∧ q)'))
+
+1 T M
+Q Which formula is NOT equivalent to p → q? || Какая формула НЕ равносильна p → q?
+= q → p
+- ¬q → ¬p
+- ¬p ∨ q
+- ¬(p ∧ ¬q)
+> q → p is the converse. For p = F, q = T: p → q is true, q → p is false. || q → p — обратная импликация. При p = F, q = T: p → q истинна, q → p ложна.
+~ The converse looks almost the same as the contrapositive. || Обратная импликация очень похожа на контрапозицию.
+! Equivalent: ¬q → ¬p. Not equivalent: q → p. || Равносильно: ¬q → ¬p. Не равносильно: q → p.
+? one(lambda o: not eqv(o,'p → q'))
+
+1 T E
+Q p and q are both true. What is p ⊕ q? || p и q оба истинны. Чему равно p ⊕ q?
+= False || Ложь
+- True || Истина
+- The same as p ∨ q || То же, что p ∨ q
+- The same as p ↔ q || То же, что p ↔ q
+> XOR is true when exactly one of them is true. T ⊕ T = F. || XOR истинно, когда истинно ровно одно из двух. T ⊕ T = F.
+~ XOR is mixed up with the usual OR, where T ∨ T = T. || XOR путают с обычным ИЛИ, где T ∨ T = T.
+! XOR = different values. || XOR = значения разные.
+
+2 T M
+Q The domain is empty. What is the value of ∀x P(x)? || Область пустая. Чему равно ∀x P(x)?
+= True for any P || Истина при любом P
+- False for any P || Ложь при любом P
+- It depends on P || Зависит от P
+- It is not a proposition || Это не высказывание
+> There is no counterexample, so the statement is true (vacuous truth). // ∃x P(x) on the empty domain is false. || Контрпримера нет, поэтому утверждение истинно (vacuous truth). // ∃x P(x) на пустой области ложно.
+~ It seems that “nothing exists, so it is false”. || Кажется: «ничего нет, значит, ложь».
+! ∀ is false only when there is a counterexample. || ∀ ложно, только если есть контрпример.
+
+2 T M
+Q The domain is all integers. Which statement is FALSE? || Область — все целые числа. Какое утверждение ЛОЖНО?
+= ∃y ∀x (y > x)
+- ∀x ∃y (y > x)
+- ∃x ∃y (y > x)
+- ∀y ∃x (y > x)
+> ∃y ∀x says that there is a largest integer greater than all others. There is none. // ∀x ∃y: take y = x + 1. || ∃y ∀x говорит, что есть целое число больше всех. Такого нет. // ∀x ∃y: берём y = x + 1.
+~ The two statements differ only in the order of quantifiers. || Утверждения отличаются только порядком кванторов.
+! In ∃y ∀x one y must work for all x. || В ∃y ∀x одно y должно подойти всем x.
+
+2 T M
+Q What is the negation of “Some student has not read the book”? || Какое отрицание у фразы «Некоторый студент не прочитал книгу»?
+= Every student has read the book. || Каждый студент прочитал книгу.
+- No student has read the book. || Ни один студент не прочитал книгу.
+- Some student has read the book. || Некоторый студент прочитал книгу.
+- Not every student has read the book. || Не каждый студент прочитал книгу.
+> ¬∃x ¬P(x) ≡ ∀x P(x). || ¬∃x ¬P(x) ≡ ∀x P(x).
+~ The double negation is lost, and “no student” is chosen. || Теряется двойное отрицание, и выбирают «ни один».
+! Change the quantifier and negate the predicate: two negations cancel. || Меняем квантор и отрицаем предикат: два отрицания сокращаются.
+
+3 T M
+Q Which statement is FALSE? || Какое утверждение ЛОЖНО?
+= ∅ ∈ ∅
+- ∅ ⊆ ∅
+- ∅ ∈ {∅}
+- ∅ ⊆ {∅}
+> The empty set has no elements, so nothing can be ∈ ∅. // ∅ is a subset of every set. || В пустом множестве нет элементов, поэтому ничего не может быть ∈ ∅. // ∅ — подмножество любого множества.
+~ The signs ∈ and ⊆ look alike, and both work for {∅}. || Знаки ∈ и ⊆ похожи, и для {∅} верны оба.
+! ∈ asks about elements, ⊆ asks about subsets. || ∈ — про элементы, ⊆ — про подмножества.
+
+3 T E
+Q How many elements does P(∅) have? || Сколько элементов в P(∅)?
+= 1
+- 0
+- 2
+- The power set does not exist || Булеана не существует
+> P(∅) = {∅}, and 2^0 = 1. || P(∅) = {∅}, и 2^0 = 1.
+~ “Empty set, so zero subsets.” But ∅ is a subset of itself. || «Множество пустое, значит, подмножеств ноль». Но ∅ — подмножество самого себя.
+! |P(A)| = 2^n, also for n = 0. || |P(A)| = 2^n, в том числе при n = 0.
+
+3 T E
+Q What is |{1, 2, 2, 3, {1, 2}}|? || Чему равно |{1, 2, 2, 3, {1, 2}}|?
+= 4
+- 5
+- 6
+- 3
+> The elements are 1, 2, 3 and {1, 2}. A repeated element counts once, and the inner set is one element. || Элементы: 1, 2, 3 и {1, 2}. Повтор считается один раз, а внутреннее множество — это один элемент.
+~ The repeated 2 is counted twice, or the inner set is opened. || Повторную 2 считают дважды или раскрывают внутреннее множество.
+! Remove repetitions; an inner set is one element. || Убери повторы; внутреннее множество — один элемент.
+
+3 T M
+Q How many proper subsets does a set with 5 elements have? || Сколько собственных подмножеств у множества из 5 элементов?
+= 31
+- 32
+- 30
+- 25
+> There are 2^5 = 32 subsets. A proper subset is not equal to the set itself: 32 − 1 = 31. // ∅ is a proper subset. || Всего подмножеств 2^5 = 32. Собственное не равно самому множеству: 32 − 1 = 31. // ∅ — собственное подмножество.
+~ Either nothing is subtracted, or ∅ is subtracted too. || Либо ничего не вычитают, либо вычитают ещё и ∅.
+! Proper: minus 1. Proper and nonempty: minus 2. || Собственные: минус 1. Собственные непустые: минус 2.
+
+4 T M
+Q f(x) = 2x. For which domain and codomain is f a bijection? || f(x) = 2x. Для каких множеств f — биекция?
+= ℝ → ℝ
+- ℤ → ℤ
+- ℕ → ℕ
+- ℤ → ℝ
+> For every real y take x = y / 2. // On integers the odd numbers are not reached. || Для любого действительного y берём x = y / 2. // На целых числах нечётные значения не достигаются.
+~ Only the formula is checked, and the codomain is ignored. || Смотрят только на формулу и не смотрят на codomain.
+! Onto depends on the codomain, not only on the formula. || Сюръективность зависит от codomain, а не только от формулы.
+
+4 T M
+Q f(x) = x + 1 and g(x) = x^2. What is (f ∘ g)(x)? || f(x) = x + 1, g(x) = x^2. Чему равно (f ∘ g)(x)?
+= x^2 + 1
+- (x + 1)^2
+- x^2 + x
+- x^3 + 1
+> (f ∘ g)(x) = f(g(x)) = f(x^2) = x^2 + 1. // (x + 1)^2 is (g ∘ f)(x). || (f ∘ g)(x) = f(g(x)) = f(x^2) = x^2 + 1. // (x + 1)^2 — это (g ∘ f)(x).
+~ Students apply the functions from left to right. || Функции применяют слева направо.
+! Start from the function that is next to x. || Начинай с функции, которая стоит ближе к x.
+
+4 T M
+Q E is the set of even positive integers. What is true? || E — множество чётных положительных чисел. Что верно?
+= |E| = |ℕ|, because f(n) = 2n is a bijection || |E| = |ℕ|, потому что f(n) = 2n — биекция
+- |E| < |ℕ|, because E is a part of ℕ || |E| < |ℕ|, потому что E — часть ℕ
+- E is uncountable || E несчётно
+- Infinite sets cannot be compared || Бесконечные множества нельзя сравнивать
+> A proper subset of an infinite set can have the same cardinality as the whole set. || У бесконечного множества собственная часть может быть той же мощности, что и всё множество.
+~ With finite sets a part is always smaller. || Для конечных множеств часть всегда меньше.
+! Same cardinality = there is a bijection. || Одинаковая мощность = есть биекция.
+
+5 T M
+Q Which relation on {1, 2, 3} is both symmetric and antisymmetric? || Какое отношение на {1, 2, 3} одновременно симметрично и антисимметрично?
+= {(1, 1), (2, 2)}
+- {(1, 2), (2, 1)}
+- {(1, 2), (2, 3)}
+- {(1, 1), (1, 2)}
+> There are only diagonal pairs, so nothing breaks either property. || Есть только диагональные пары, поэтому ни одно свойство не нарушено.
+~ Antisymmetric is read as “not symmetric”. || «Антисимметрично» понимают как «не симметрично».
+! Both at once: only pairs (a, a). || Оба сразу: только пары (a, a).
+? one(lambda o: sym(pr(o)) and anti(pr(o)))
+
+5 T M
+Q R = {(1, 1), (2, 2)} on A = {1, 2, 3}. What is true? || R = {(1, 1), (2, 2)} на A = {1, 2, 3}. Что верно?
+= Neither reflexive nor irreflexive || Не рефлексивно и не иррефлексивно
+- Reflexive || Рефлексивно
+- Irreflexive || Иррефлексивно
+- Not symmetric || Не симметрично
+> (3, 3) is missing, so it is not reflexive. (1, 1) is present, so it is not irreflexive. // It is symmetric. || Нет (3, 3), значит, не рефлексивно. Есть (1, 1), значит, не иррефлексивно. // При этом оно симметрично.
+~ “There are pairs (a, a), so it is reflexive.” But all of them are needed. || «Есть пары (a, a), значит, рефлексивно». Но нужны все.
+! Reflexive: every a ∈ A has (a, a). || Рефлексивно: у каждого a ∈ A есть (a, a).
+
+5 T H
+Q R is the empty relation on A = {1, 2}. Which property does it NOT have? || R — пустое отношение на A = {1, 2}. Какого свойства у него НЕТ?
+= Reflexive || Рефлексивность
+- Symmetric || Симметричность
+- Antisymmetric || Антисимметричность
+- Transitive || Транзитивность
+> The last three properties say “if there is a pair, then …”. There are no pairs, so they hold. // Reflexivity requires (1, 1) and (2, 2). || Последние три свойства говорят: «если есть пара, то …». Пар нет, поэтому они выполнены. // Рефлексивность требует (1, 1) и (2, 2).
+~ It seems that an empty relation has no properties. || Кажется, что у пустого отношения нет никаких свойств.
+! To break a property you need a witness pair. Only reflexivity requires pairs. || Чтобы нарушить свойство, нужна пара-свидетель. Только рефлексивность требует пары.
+
+5 T M
+Q R = {(1, 2), (2, 1)} on {1, 2}. Why is R not transitive? || R = {(1, 2), (2, 1)} на {1, 2}. Почему R не транзитивно?
+= (1, 2) and (2, 1) are in R, but (1, 1) is not || (1, 2) и (2, 1) есть, а (1, 1) нет
+- The pair (1, 3) is missing || Нет пары (1, 3)
+- R is symmetric || R симметрично
+- It is transitive || Оно транзитивно
+> Take a = 1, b = 2, c = 1: we need (1, 1). In the same way (2, 2) is needed. || Берём a = 1, b = 2, c = 1: нужна (1, 1). Точно так же нужна (2, 2).
+~ Students forget that a and c may be the same element. || Забывают, что a и c могут совпадать.
+! Check there and back: (a, b), (b, a) need (a, a). || Проверь путь туда и обратно: (a, b), (b, a) требуют (a, a).
+
+6 T M
+Q a ∼ b if |a − b| ≤ 1 on ℤ. Why is it not an equivalence relation? || a ∼ b, если |a − b| ≤ 1 на ℤ. Почему это не отношение эквивалентности?
+= It is not transitive || Оно не транзитивно
+- It is not reflexive || Оно не рефлексивно
+- It is not symmetric || Оно не симметрично
+- It is an equivalence relation || Это отношение эквивалентности
+> 0 ∼ 1 and 1 ∼ 2, but |0 − 2| = 2 > 1. || 0 ∼ 1 и 1 ∼ 2, но |0 − 2| = 2 > 1.
+~ “Close to” feels like “the same”, and transitivity is not checked. || «Близко» похоже на «одинаково», и транзитивность не проверяют.
+! Always test transitivity with three numbers in a row. || Всегда проверяй транзитивность на трёх числах подряд.
+
+6 T M
+Q For a ∼ b if 4 ∣ (a − b) on ℤ, which class contains −3? || a ∼ b, если 4 ∣ (a − b) на ℤ. В каком классе лежит −3?
+= [1]
+- [3]
+- [0]
+- [2]
+> −3 = 4·(−1) + 1, so the remainder is 1. || −3 = 4·(−1) + 1, остаток 1.
+~ The minus is dropped, and the remainder of 3 is taken. || Отбрасывают минус и берут остаток числа 3.
+! Add the modulus until the number is nonnegative: −3 + 4 = 1. || Прибавляй модуль, пока число не станет неотрицательным: −3 + 4 = 1.
+
+7 T M
+Q The poset {2, 3, 4, 6} with divisibility. What is its least element? || Множество {2, 3, 4, 6} с делимостью. Какой элемент наименьший (least)?
+= There is none || Его нет
+- 2
+- 3
+- 2 and 3 || 2 и 3
+> 2 and 3 are minimal. The least element must divide all of them, but 2 ∤ 3 and 3 ∤ 2. || 2 и 3 — минимальные. Наименьший должен делить все элементы, но 2 ∤ 3 и 3 ∤ 2.
+~ The smallest number or a minimal element is taken for the least one. || За наименьший принимают самое маленькое число или минимальный элемент.
+! Two minimal elements mean no least element. || Два минимальных элемента — значит, наименьшего нет.
+
+7 T M
+Q Why is divisibility NOT a partial order on all nonzero integers? || Почему делимость НЕ является частичным порядком на всех ненулевых целых числах?
+= It is not antisymmetric: 2 ∣ −2 and −2 ∣ 2 || Она не антисимметрична: 2 ∣ −2 и −2 ∣ 2
+- It is not reflexive || Она не рефлексивна
+- It is not transitive || Она не транзитивна
+- Some numbers are incomparable || Некоторые числа несравнимы
+> 2 ≠ −2, but each divides the other. On the positive integers this cannot happen. || 2 ≠ −2, но каждое делит другое. На положительных числах так не бывает.
+~ Incomparable numbers are allowed in a partial order, but they look like an error. || Несравнимые числа в частичном порядке разрешены, но кажутся ошибкой.
+! Check on which set the order is given. || Смотри, на каком множестве задан порядок.
+
+8 T E
+Q What is −5 mod 26? || Чему равно −5 mod 26?
+= 21
+- −5
+- 5
+- 31
+> −5 = 26·(−1) + 21, and 0 ≤ 21 < 26. || −5 = 26·(−1) + 21, и 0 ≤ 21 < 26.
+~ The minus is kept, as some programming languages do. || Минус оставляют, как делают некоторые языки программирования.
+! The remainder is never negative: 0 ≤ r < m. || Остаток не бывает отрицательным: 0 ≤ r < m.
+? int(c)==-5%26
+
+8 T M
+Q How many solutions modulo 12 does 4x ≡ 6 (mod 12) have? || Сколько решений по модулю 12 у 4x ≡ 6 (mod 12)?
+= 0
+- 1
+- 4
+- 2
+> gcd(4, 12) = 4, and 4 ∤ 6, so there are no solutions. || gcd(4, 12) = 4, и 4 ∤ 6, поэтому решений нет.
+~ Students divide by 2 and forget to check whether the gcd divides the right side. || Делят на 2 и забывают проверить, делит ли gcd правую часть.
+! First the gcd: does it divide b? If yes, there are exactly d solutions. || Сначала gcd: делит ли он b? Если да, решений ровно d.
+? int(c)==sum(4*x%12==6 for x in range(12))
+
+8 T M
+Q Why can we NOT use Fermat’s little theorem to say 6^{12} ≡ 1 (mod 26)? || Почему НЕЛЬЗЯ по малой теореме Ферма сказать, что 6^{12} ≡ 1 (mod 26)?
+= 26 is not prime, and gcd(6, 26) = 2 || 26 не простое, и gcd(6, 26) = 2
+- 6 is not prime || 6 не простое
+- The exponent must be 26 || Показатель должен быть 26
+- 6 is smaller than 26 || 6 меньше 26
+> Fermat needs a prime modulus p and p ∤ a. Euler’s theorem needs gcd(a, n) = 1. || Ферма требует простой модуль p и p ∤ a. Теорема Эйлера требует gcd(a, n) = 1.
+~ The formula is used without checking its conditions. || Формулу применяют, не проверив условия.
+! Check the gcd before you use Fermat or Euler. || Перед Ферма и Эйлером проверь gcd.
+
+9 T E
+Q In Boolean algebra, what is 1 + 1? || Чему равно 1 + 1 в булевой алгебре?
+= 1
+- 0
+- 2
+- 10
+> + is OR, so 1 + 1 = 1. // 0 would be XOR, and 10 is arithmetic addition of bits. || + — это ИЛИ, поэтому 1 + 1 = 1. // 0 — это XOR, а 10 — арифметическое сложение битов.
+~ OR is mixed up with XOR or with usual addition. || ИЛИ путают с XOR или с обычным сложением.
+! Boolean + is OR. || Булев + — это ИЛИ.
+
+9 T M
+Q Which maxterm is 0 only for x = 1, y = 0, z = 1? || Какой макстерм равен 0 только при x = 1, y = 0, z = 1?
+= ~x~ + y + ~z~
+- x + ~y~ + z
+- x · ~y~ · z
+- ~x~ + ~y~ + ~z~
+> In a maxterm 1 gets a bar and 0 stays without a bar. // Check: ~1~ + 0 + ~1~ = 0. // x · ~y~ · z is the minterm of this row. || В макстерме 1 получает черту, а 0 остаётся без черты. // Проверка: ~1~ + 0 + ~1~ = 0. // x · ~y~ · z — минтерм этой строки.
+~ The minterm rule is used for a maxterm. || Для макстерма берут правило минтерма.
+! Minterm: bar over 0. Maxterm: bar over 1. || Минтерм: черта над 0. Макстерм: черта над 1.
+? one(lambda o: [bv(o,x,y,z) for x in (0,1) for y in (0,1) for z in (0,1)]==[1,1,1,1,1,0,1,1])
+
+10 T M
+Q C = (P + 7) mod 26. Which formula decrypts the letter? || C = (P + 7) mod 26. Какая формула расшифровывает букву?
+= P = (C − 7) mod 26
+- P = (C + 7) mod 26
+- P = (7 − C) mod 26
+- P = 7C mod 26
+> Subtract the key. If the result is negative, add 26: for C = 3 we get 3 − 7 = −4 ≡ 22, the letter W. || Вычитаем ключ. Если получилось отрицательное, прибавляем 26: для C = 3 получаем 3 − 7 = −4 ≡ 22, буква W.
+~ The key is added a second time. || Ключ прибавляют ещё раз.
+! Encrypt: plus k. Decrypt: minus k. || Шифруем: плюс k. Расшифровываем: минус k.
+
+10 T M
+Q Which value of a is NOT allowed in an affine cipher modulo 26? || Какое значение a НЕЛЬЗЯ взять в аффинном шифре по модулю 26?
+= 13
+- 9
+- 15
+- 25
+> gcd(13, 26) = 13 ≠ 1. // 9, 15 and 25 have no common factors with 26 = 2·13. || gcd(13, 26) = 13 ≠ 1. // У 9, 15 и 25 нет общих множителей с 26 = 2·13.
+~ 13 is prime, so it looks safe; 9, 15 and 25 are not prime, so they look wrong. || 13 простое и кажется подходящим; 9, 15 и 25 не простые и кажутся плохими.
+! Not prime, but relatively prime to 26: odd and not 13. || Нужно не простое, а взаимно простое с 26: нечётное и не 13.
+? one(lambda o: gcd(int(o),26)!=1)
+
+10 T M
+Q y = 5x + 8 (mod 26). What is the correct order of decryption? || y = 5x + 8 (mod 26). Какой порядок расшифровки правильный?
+= Subtract 8, then multiply by 21 || Вычесть 8, потом умножить на 21
+- Multiply by 21, then subtract 8 || Умножить на 21, потом вычесть 8
+- Subtract 8, then multiply by 5 || Вычесть 8, потом умножить на 5
+- Add 8, then multiply by 21 || Прибавить 8, потом умножить на 21
+> x = 5^{−1}(y − 8) = 21(y − 8) mod 26, because 5·21 = 105 = 4·26 + 1. || x = 5^{−1}(y − 8) = 21(y − 8) mod 26, потому что 5·21 = 105 = 4·26 + 1.
+~ Students multiply first or use 5 instead of its inverse. || Сначала умножают или берут 5 вместо обратного.
+! Undo the operations in reverse order. || Отменяй действия в обратном порядке.
+
+1 M1 M
+Q Which formula is equivalent to ¬(p ∨ ¬q)? || Какая формула равносильна ¬(p ∨ ¬q)?
+= ¬p ∧ q
+- ¬p ∨ q
+- p ∧ ¬q
+- ¬p ∧ ¬q
+> De Morgan: ¬(p ∨ ¬q) ≡ ¬p ∧ ¬¬q ≡ ¬p ∧ q. || Де Морган: ¬(p ∨ ¬q) ≡ ¬p ∧ ¬¬q ≡ ¬p ∧ q.
+? one(lambda o: eqv(o,'¬(p ∨ ¬q)'))
+
+1 M2 H v
+Q Which formula is equivalent to (p → r) ∧ (q → r)? || Какая формула равносильна (p → r) ∧ (q → r)?
+= (p ∨ q) → r
+- (p ∧ q) → r
+- r → (p ∨ q)
+- (p ∨ q) ∧ r
+> (¬p ∨ r) ∧ (¬q ∨ r) ≡ (¬p ∧ ¬q) ∨ r — distributive law // ≡ ¬(p ∨ q) ∨ r — De Morgan // ≡ (p ∨ q) → r — implication law || (¬p ∨ r) ∧ (¬q ∨ r) ≡ (¬p ∧ ¬q) ∨ r — распределительный закон // ≡ ¬(p ∨ q) ∨ r — де Морган // ≡ (p ∨ q) → r — закон импликации
+? one(lambda o: eqv(o,'(p → r) ∧ (q → r)'))
+
+1 M3 H v
+Q Which formula is equivalent to (p → q) ∧ (p → r)? || Какая формула равносильна (p → q) ∧ (p → r)?
+= p → (q ∧ r)
+- p → (q ∨ r)
+- (p ∧ q) → r
+- (q ∧ r) → p
+> (¬p ∨ q) ∧ (¬p ∨ r) ≡ ¬p ∨ (q ∧ r) — distributive law // ≡ p → (q ∧ r) — implication law || (¬p ∨ q) ∧ (¬p ∨ r) ≡ ¬p ∨ (q ∧ r) — распределительный закон // ≡ p → (q ∧ r) — закон импликации
+? one(lambda o: eqv(o,'(p → q) ∧ (p → r)'))
+
+1 M4 M
+Q Which formula is equivalent to ¬(p ⊕ q)? || Какая формула равносильна ¬(p ⊕ q)?
+= p ↔ q
+- p ∨ q
+- ¬p ∧ ¬q
+- ¬p ⊕ ¬q
+> XOR is true for different values. Its negation is true for equal values, which is p ↔ q. || XOR истинно при разных значениях. Отрицание истинно при одинаковых, а это p ↔ q.
+? one(lambda o: eqv(o,'¬(p ⊕ q)'))
+
+2 M1 M
+Q Which statement is equivalent to ¬∃x ∀y P(x, y)? || Какое утверждение равносильно ¬∃x ∀y P(x, y)?
+= ∀x ∃y ¬P(x, y)
+- ∃x ∀y ¬P(x, y)
+- ∀x ∀y ¬P(x, y)
+- ∃y ∀x ¬P(x, y)
+> ¬∃x ∀y P ≡ ∀x ¬∀y P ≡ ∀x ∃y ¬P. || ¬∃x ∀y P ≡ ∀x ¬∀y P ≡ ∀x ∃y ¬P.
+? negq('¬EA', c, W)
+
+2 M2 M
+Q S(x): x is a student, J(x): x knows Java. Which formula says “Every student knows Java”? (The domain is all people.) || S(x): x — студент, J(x): x знает Java. Какая формула значит «Каждый студент знает Java»? (Область — все люди.)
+= ∀x (S(x) → J(x))
+- ∀x (S(x) ∧ J(x))
+- ∃x (S(x) ∧ J(x))
+- ∃x (S(x) → J(x))
+> “Every A is B” is ∀ with →. // ∀x (S(x) ∧ J(x)) would mean that all people are students who know Java. || «Каждый A есть B» — это ∀ и →. // ∀x (S(x) ∧ J(x)) значило бы, что все люди — студенты и знают Java.
+
+2 M3 M
+Q S(x): x is a student, J(x): x knows Java. Which formula says “Some student does not know Java”? (The domain is all people.) || S(x): x — студент, J(x): x знает Java. Какая формула значит «Некоторый студент не знает Java»? (Область — все люди.)
+= ∃x (S(x) ∧ ¬J(x))
+- ∃x (S(x) → ¬J(x))
+- ¬∃x (S(x) ∧ J(x))
+- ∀x (S(x) → ¬J(x))
+> “Some A” is ∃ with ∧. It is also the negation of ∀x (S(x) → J(x)). || «Некоторый A» — это ∃ и ∧. Это также отрицание ∀x (S(x) → J(x)).
+
+2 M4 M
+Q Which equivalence is always true? || Какая равносильность верна всегда?
+= ∀x (P(x) ∧ Q(x)) ≡ ∀x P(x) ∧ ∀x Q(x)
+- ∀x (P(x) ∨ Q(x)) ≡ ∀x P(x) ∨ ∀x Q(x)
+- ∃x (P(x) ∧ Q(x)) ≡ ∃x P(x) ∧ ∃x Q(x)
+- ∀x ∃y P(x, y) ≡ ∃y ∀x P(x, y)
+> ∀ goes with ∧, and ∃ goes with ∨. // Every integer is even or odd, but it is false that all are even or all are odd. || ∀ распределяется по ∧, а ∃ — по ∨. // Каждое целое чётное или нечётное, но неверно, что все чётные или все нечётные.
+
+4 M1 M
+Q f : ℤ → ℤ, f(x) = x + 3. Which statement is true? || f : ℤ → ℤ, f(x) = x + 3. Какое утверждение верно?
+= Bijective || Биективна
+- One-to-one, but not onto || Инъективна, но не сюръективна
+- Onto, but not one-to-one || Сюръективна, но не инъективна
+- Neither one-to-one nor onto || Не инъективна и не сюръективна
+> a + 3 = b + 3 gives a = b. For any y ∈ ℤ take x = y − 3 ∈ ℤ. || a + 3 = b + 3 даёт a = b. Для любого y ∈ ℤ берём x = y − 3 ∈ ℤ.
+
+4 M2 M
+Q f : ℝ → ℝ, f(x) = x^2. Which statement is true? || f : ℝ → ℝ, f(x) = x^2. Какое утверждение верно?
+= Neither one-to-one nor onto || Не инъективна и не сюръективна
+- Onto, but not one-to-one || Сюръективна, но не инъективна
+- One-to-one, but not onto || Инъективна, но не сюръективна
+- Bijective || Биективна
+> f(2) = f(−2), and −1 has no preimage in ℝ. || f(2) = f(−2), а у −1 нет прообраза в ℝ.
+
+4 M3 M
+Q f : ℕ → ℕ, f(n) = 2n. Which statement is true? || f : ℕ → ℕ, f(n) = 2n. Какое утверждение верно?
+= One-to-one, but not onto || Инъективна, но не сюръективна
+- Bijective || Биективна
+- Onto, but not one-to-one || Сюръективна, но не инъективна
+- Neither one-to-one nor onto || Не инъективна и не сюръективна
+> 2a = 2b gives a = b. Odd numbers are not reached. || 2a = 2b даёт a = b. Нечётные числа не достигаются.
+
+4 M4 M
+Q f : ℝ → ℝ, f(x) = x^3. Which statement is true? || f : ℝ → ℝ, f(x) = x^3. Какое утверждение верно?
+= Bijective || Биективна
+- One-to-one, but not onto || Инъективна, но не сюръективна
+- Onto, but not one-to-one || Сюръективна, но не инъективна
+- Neither one-to-one nor onto || Не инъективна и не сюръективна
+> Different numbers have different cubes, and every real y is the cube of ∛y. || У разных чисел разные кубы, и любое действительное y — это куб числа ∛y.
+
+6 M1 M
+Q On ℝ, a R b if a^2 = b^2. What is the class [5]? || На ℝ: a R b, если a^2 = b^2. Чему равен класс [5]?
+= {5, −5}
+- {5}
+- {25}
+- {0, 5}
+> x^2 = 25 gives x = 5 or x = −5. Only the class [0] has one element. || x^2 = 25 даёт x = 5 или x = −5. Только в классе [0] один элемент.
+
+6 M2 M
+Q Which relation is both an equivalence relation and a partial order? || Какое отношение одновременно отношение эквивалентности и частичный порядок?
+= Equality (=) || Равенство (=)
+- ≤ on ℤ || ≤ на ℤ
+- Congruence modulo 2 || Сравнение по модулю 2
+- ⊆ on P(S) || ⊆ на P(S)
+> It must be symmetric and antisymmetric together, so only pairs (a, a) are possible. || Нужны симметричность и антисимметричность вместе, поэтому возможны только пары (a, a).
+
+6 M3 E
+Q How many equivalence classes does “a ≡ b (mod 6)” have on ℤ? || Сколько классов эквивалентности у отношения «a ≡ b (mod 6)» на ℤ?
+= 6
+- 5
+- 7
+- Infinitely many || Бесконечно много
+> One class for each remainder 0, 1, 2, 3, 4, 5. Each class is infinite, but there are only 6 classes. || По одному классу на каждый остаток 0, 1, 2, 3, 4, 5. Сами классы бесконечны, но их всего 6.
+
+6 M4 M
+Q Which statement is true about a partition of A and an equivalence relation on A? || Что верно о разбиении множества A и отношении эквивалентности на A?
+= Each partition gives an equivalence relation “in the same part” || Каждое разбиение задаёт отношение эквивалентности «в одной части»
+- The parts of a partition may overlap || Части разбиения могут пересекаться
+- A partition gives a partial order || Разбиение задаёт частичный порядок
+- All parts must have the same size || Все части должны быть одного размера
+> The connection works both ways: classes form a partition, and a partition defines an equivalence relation. || Связь в обе стороны: классы образуют разбиение, а разбиение задаёт отношение эквивалентности.

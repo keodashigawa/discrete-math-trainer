@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Discrete math trainer</title>
+<meta name="description" content="Bilingual (English and Russian) exam trainer for a first-year discrete mathematics course: a Hasse diagram of topics, practice questions with step-by-step solutions, four timed mock exams, a top 50 set, common traps and a cheat sheet with a cipher tool. Indigo page with cobalt, cyan and violet. Also: quiz, mock test, revision, logic, relations, modular arithmetic, cryptography.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@600;700&family=STIX+Two+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--night:light-dark(#1e1b4b,#0f172a);--night2:light-dark(#312e81,#1e1b4b);--bg:light-dark(#f8fafc,#0f172a);--paper:light-dark(#fff,#1b2440);--ink:light-dark(#0f172a,#f8fafc);--mute:light-dark(#475569,#b4c0d6);--rule:light-dark(#d5dcf0,#3a4768);--soft:light-dark(#e0e7ff,#2a3360);--cob:light-dark(#2563eb,#8fb4ff);--btn:#2563eb;--vio:light-dark(#7c3aed,#c4a8ff);--cy:#06b6d4;--ok:light-dark(#0b7a70,#4fe0c4);--okb:light-dark(#d5f5ef,#123f45);--no:light-dark(#9a5200,#ffc263);--nob:light-dark(#fff0d1,#453a2c);--head:Unbounded,'Avenir Next','Trebuchet MS',sans-serif;--math:'STIX Two Text','STIX Two Math','Cambria Math',Georgia,serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.55 Onest,system-ui,sans-serif;overflow-x:clip}
+[hidden]{display:none!important}html[lang=en] .ru,html[lang=ru] .en{display:none}
+.in{max-width:1160px;margin:auto;padding-inline:max(16px,3vw)}
+header{position:sticky;top:0;z-index:9;background:var(--night);color:#fff}
+header .in{display:flex;align-items:center;gap:8px 22px;flex-wrap:wrap}
+header strong{font:700 16px/1 var(--head);white-space:nowrap}
+nav{display:flex;overflow-x:auto;scrollbar-width:none;flex:1}nav::-webkit-scrollbar{display:none}
+nav a{flex:none;padding:0 13px;line-height:54px;color:#c7d2fe;text-decoration:none;font-weight:500;box-shadow:inset 0 -4px transparent}
+nav a[aria-current]{color:#fff;box-shadow:inset 0 -4px var(--cy)}
+.lang{display:flex;border:2px solid #6366f1;border-radius:22px;overflow:hidden}
+.lang button{min-height:40px;min-width:46px;padding:0 10px;border-radius:0;color:#c7d2fe;background:none}
+.lang [aria-pressed=true]{background:#fff;color:#1e1b4b}
+h1{font:700 clamp(28px,4.4vw,42px)/1.12 var(--head);margin:0 0 10px;text-wrap:balance}
+h2{font:700 22px/1.25 var(--head);margin:0 0 14px;text-wrap:balance}h3{font:600 17px/1.3 Onest,sans-serif;margin:22px 0 8px}
+p{margin:0 0 12px;max-width:68ch}.lead{color:var(--mute)}
+main>div{padding-block:30px 72px}
+button,select,input{font:inherit;color:inherit;min-height:44px;border-radius:10px}
+button{border:0;padding:8px 18px;font-weight:600;cursor:pointer;background:none}
+input,select{border:2px solid var(--rule);background:var(--paper);padding:6px 12px;width:100%}
+:focus-visible{outline:3px solid var(--cy);outline-offset:2px}
+.main{background:var(--btn);color:#fff}.alt{box-shadow:inset 0 0 0 2px var(--cob);color:var(--cob)}button:disabled{cursor:default}.alt:disabled{opacity:.4}
+.link{padding:0 4px;text-decoration:underline;text-underline-offset:3px;font-weight:500;color:var(--cob)}
+sup,sub{font-size:.72em;line-height:0}u{text-decoration:none;border-top:1.5px solid;padding-top:1px}
+.paper{background:var(--paper);border:1px solid var(--rule);border-radius:16px;padding:clamp(18px,3vw,32px)}
+/* map */
+#v-map{background:var(--night);color:#fff}
+.map{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:20px 56px;align-items:center}
+.map .lead{color:#c7d2fe}
+.has{position:relative;height:540px}.has svg{position:absolute;inset:0;width:100%;height:100%}.has line{stroke:#67e8f9;stroke-width:2;vector-effect:non-scaling-stroke}
+.has button{position:absolute;transform:translate(-50%,-50%);width:30%;min-height:60px;padding:7px 8px 11px;font-size:15px;line-height:1.2;background:#fff;color:#1e1b4b;border-radius:12px;overflow:hidden;display:grid;place-items:center}
+.has button:hover{background:#e0e7ff}.has button i{position:absolute;left:0;bottom:0;height:6px;background:var(--cy)}.has button::after{content:"";position:absolute;inset:auto 0 0;height:6px;background:#1e1b4b22}
+.big{font:700 44px/1 var(--head);margin:22px 0 4px}
+#v-map .main{background:#fff;color:#1e1b4b}#v-map .alt{color:#fff;box-shadow:inset 0 0 0 2px #818cf8}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.under{background:var(--bg);color:var(--ink);margin-top:44px;margin-bottom:-72px;padding-block:40px 72px}
+.pr{display:table;font-size:14px;font-weight:600;border-radius:6px;padding:2px 8px;margin-top:6px;background:var(--soft);color:var(--ink)}.pr.cr{background:#7c3aed;color:#fff}.pr.vh{background:#2563eb;color:#fff}
+.tw{overflow-x:auto;margin:14px 0}table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 16px 10px 0;border-bottom:1px solid var(--rule)}th{color:var(--mute);font-weight:600}
+.audit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px}ul,ol{margin:0 0 12px;padding-left:22px}li{margin:6px 0}li::marker{color:var(--cob)}
+/* quiz */
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.pills button{min-height:44px;padding:6px 14px;font-weight:500;border-radius:22px;background:var(--soft)}.pills [aria-pressed=true]{background:var(--night2);color:#fff}
+.strip{display:flex;gap:6px;overflow-x:auto;padding:6px 4px 12px;margin:0 -4px;scrollbar-width:thin;scrollbar-color:var(--rule) transparent}
+.strip button{flex:none;width:44px;height:44px;padding:0;border-radius:50%;font-weight:500;font-size:15px;border:2px solid var(--rule);background:var(--paper);position:relative}
+.strip .right{background:#0d9488;border-color:#0d9488;color:#fff}.strip .wrong{background:#f5b041;border-color:#f5b041;color:#2b1a00}.strip .done{background:var(--soft);border-color:var(--cob)}
+.strip .flag::after{content:"";position:absolute;right:-2px;top:-2px;width:13px;height:13px;border-radius:50%;background:#7c3aed;border:2px solid var(--bg)}
+.strip .now{outline:3px solid var(--cob);outline-offset:1px;font-weight:700}
+.stat{color:var(--mute);margin:0 0 12px;min-height:44px;display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap}
+.bar{height:8px;border-radius:4px;background:var(--soft);overflow:hidden;margin:2px 0 8px}.bar i{display:block;height:100%;background:#0d9488}
+.meta{display:flex;flex-wrap:wrap;gap:4px 16px;color:var(--mute);font-size:14px;margin:0 0 10px}.meta b{color:var(--vio)}
+.q{font-size:clamp(18px,2.2vw,21px);line-height:1.45;font-weight:500;max-width:62ch;margin:0}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:20px}.opts.long{grid-template-columns:minmax(0,1fr)}
+.opts button{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;font-weight:400;border:2px solid var(--rule);padding:9px 14px 9px 10px;line-height:1.4;min-height:54px}
+.opts b{width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:var(--soft)}.opts em{font-style:normal;font-weight:600;font-size:14px}
+.m{font:500 1.16em/1.35 var(--math);overflow-wrap:anywhere}
+@media(hover:hover){.opts button:enabled:hover{border-color:var(--cob)}}
+.opts .pick{border-color:var(--cob);background:var(--soft)}.opts .pick b{background:var(--btn);color:#fff}
+.opts .ok{border-color:var(--ok);background:var(--okb)}.opts .ok b{background:#0b7a70;color:#fff}.opts .ok em{color:var(--ok)}
+.opts .no{border-color:var(--no);background:var(--nob)}.opts .no b{background:#f5b041;color:#2b1a00}.opts .no em{color:var(--no)}
+.why{margin-top:18px;border-top:2px solid var(--rule);padding-top:8px}.why summary{min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--cob);cursor:pointer}.why summary::before{content:"+";font-size:22px;width:24px}.why[open] summary::before{content:"−"}
+.why ol{list-style:none;padding:0;margin:0;max-width:72ch}.why li{padding:2px 0;margin:4px 0}.trap{margin-top:14px;display:grid;gap:8px;max-width:72ch}.trap p{margin:0;background:var(--soft);border-radius:10px;padding:10px 14px}
+.foot{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.foot .r{margin-left:auto}
+.abc{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:3px;max-width:680px}.abc span{display:grid;text-align:center;border-radius:6px;background:var(--soft);font-size:14px;line-height:1.35;padding:4px 0}.abc b{font-size:16px}.abc em{font-style:normal;color:var(--vio);font-weight:700}
+.ab{margin-top:20px}.ab .row{margin-bottom:8px}.ab .alt{padding:4px 16px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:20px 0}.cards .paper{padding:22px}.cards button{width:100%;padding-inline:8px}
+.clock{font:700 24px/1 var(--head);font-variant-numeric:tabular-nums;margin-left:auto;color:var(--cob)}
+.chk{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer;max-width:72ch}.chk input{width:24px;height:24px;min-height:0;accent-color:#2563eb;flex:none}
+.res{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px 56px;align-items:center;margin-bottom:24px}.score{font:700 clamp(52px,9vw,88px)/1 var(--head);margin:0}
+.tp div{display:grid;grid-template-columns:170px minmax(0,1fr) 40px;gap:12px;align-items:center;padding:3px 0}.tp .bar{margin:0;height:12px}.tp span:last-child{text-align:right;font-weight:600}
+.rev{margin-top:14px}
+.toc{display:flex;gap:8px;overflow-x:auto;padding:6px 4px 14px;margin:0 -4px;scrollbar-width:thin;scrollbar-color:var(--rule) transparent}.toc a{flex:none;color:var(--ink);text-decoration:none;background:var(--soft);border-radius:22px;padding:10px 16px}
+#v-sheet section{margin-bottom:14px}#v-sheet td{font-size:16px}#v-sheet section:last-child ol{columns:2;column-gap:40px}#v-sheet section:last-child li{break-inside:avoid}
+.inv{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;max-width:680px;margin:8px 0 18px}.inv span{text-align:center;background:var(--soft);border-radius:8px;padding:6px 0;display:grid}.inv small{font-size:15px;color:var(--vio);font-weight:600}
+#tool{background:var(--soft);border-radius:14px;padding:18px;margin:20px 0}#tool .f{display:grid;grid-template-columns:2fr 1fr 1fr 1.4fr;gap:10px}#tool label{font-size:14px;font-weight:500}#tool .out{font:700 26px/1.3 var(--head);margin:16px 0 6px;overflow-wrap:anywhere}
+@media(max-width:860px){.map,.res{grid-template-columns:minmax(0,1fr)}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.audit{grid-template-columns:minmax(0,1fr)}header .in{padding-top:8px}header strong{flex:1}nav{order:3;flex:1 0 100%}nav a{padding:0 11px;line-height:46px}
+.stack thead{display:none}.stack tr{display:grid;padding-block:14px;border-bottom:1px solid var(--rule)}.stack td{border:0;padding:3px 0}.stack td:not(:first-child)::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+@media(max-width:600px){.opts{grid-template-columns:minmax(0,1fr)}.has{height:500px}.has button{font-size:13px;padding-inline:4px}table{font-size:14px}th,td{padding-right:9px}#v-sheet td{font-size:15px}.pills{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:4px 16px;scrollbar-width:none}.pills button{flex:none}.inv{grid-template-columns:repeat(6,minmax(0,1fr))}#tool .f{grid-template-columns:repeat(2,minmax(0,1fr))}#v-sheet section:last-child ol{columns:1}.tp div{grid-template-columns:118px minmax(0,1fr) 36px}.tp span{font-size:14px}}
+@media print{header,.toc,#tool{display:none!important}.paper{border:0;padding:8px 0}body{background:#fff;color:#000}}
+</style></head><body>
+<header><div class="in"><strong><span class="en">Discrete math</span><span class="ru">Дискретная математика</span></strong><nav id="nav"></nav><div class="lang" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="ru">RU</button></div></div></header>
+<main>
+<div id="v-map"><div class="in"><div class="map"><div><h1><span class="en">Start at the bottom, go up</span><span class="ru">Начни снизу и иди вверх</span></h1><p class="lead"><span class="en">This is a Hasse diagram of your course: a line means that the lower topic is needed for the upper one. Press a topic to practise it.</span><span class="ru">Это диаграмма Хассе твоего курса: линия значит, что нижняя тема нужна для верхней. Нажми на тему, чтобы решать вопросы.</span></p><div id="prog"></div></div><div class="has" id="has"></div></div></div>
+<div class="under"><div class="in"><h2><span class="en">Topics and what is asked</span><span class="ru">Темы и что по ним спрашивают</span></h2>__TABLE__
+<p class="lead"><span class="en">The priority follows the lectures and your variants. Nobody here has seen the real exam.</span><span class="ru">Приоритет выбран по лекциям и твоим вариантам. Настоящий экзамен здесь никто не видел.</span></p>
+<div class="audit"><div class="paper"><h2><span class="en">Taken from your variants</span><span class="ru">Взято из твоих вариантов</span></h2><ul><li><span class="en">Prove p → (q → r) ≡ (p ∧ q) → r with logical laws: the proof step by step and two similar formulas.</span><span class="ru">Доказать p → (q → r) ≡ (p ∧ q) → r по законам: доказательство по шагам и две похожие формулы.</span></li><li><span class="en">Find (A \ B) ∪ (C<sup>c</sup> ∩ A): the same expression with three different collections of sets, because the screenshot does not show the sets.</span><span class="ru">Найти (A \ B) ∪ (C<sup>c</sup> ∩ A): то же выражение с тремя разными наборами множеств, потому что самих множеств на скриншоте не видно.</span></li></ul></div>
+<div class="paper"><h2><span class="en">Left out</span><span class="ru">Не включено</span></h2><ul><li><span class="en">All of Quiz 3: Java and HTML, juice, passwords, roulette, Linda’s 33 hours, exam questions, cars, binomial identity, bit strings. This is combinatorics.</span><span class="ru">Весь Quiz 3: Java и HTML, соки, пароли, рулетка, 33 часа Линды, выбор вопросов, машины, биномиальное тождество, битовые строки. Это комбинаторика.</span></li><li><span class="en">Lecture 7 (combinatorics) and lecture 8 (methods of proof and induction).</span><span class="ru">Лекция 7 (комбинаторика) и лекция 8 (методы доказательства и индукция).</span></li><li><span class="en">The group chat says that RSA and the Chinese remainder theorem will not be asked. They are kept apart, under “RSA and CRT”.</span><span class="ru">В групповом чате пишут, что RSA и китайской теоремы об остатках не будет. Они лежат отдельно, в разделе «RSA и CRT».</span></li></ul></div></div></div></div></div>
+<div id="v-practice" class="in" hidden></div><div id="v-exams" class="in" hidden></div><div id="v-top" class="in" hidden></div><div id="v-traps" class="in" hidden></div>
+<div id="v-sheet" class="in" hidden><h1><span class="en">Cheat sheet</span><span class="ru">Шпаргалка</span></h1><div class="toc">__TOC__</div>__SHEET__</div>
+</main>
+<script>{
+const Q=__DATA__,TP=__TOPICS__,KEY='dm-trainer-1',MIN=45,AL='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+const $=i=>document.getElementById(i),by={};Q.forEach(q=>by[q.i]=q);
+const B=Q.filter(q=>q.s=='b');
+let S={lang:'en',ans:{},miss:[],p:{f:'all',c:0},t:{f:'all',c:0},r:{f:'all',c:0},ex:null,best:{},x:false,k:3,tool:{w:'EXAM',a:5,b:8,d:0}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const take=d=>{if(d&&d.ans&&Array.isArray(d.miss)){S={...S,...d};S.miss=S.miss.filter(i=>by[i]);if(S.ex&&!S.ex.ids.every(i=>by[i]))S.ex=null}};
+const L=(en,ru)=>S.lang=='en'?en:ru,tx=v=>typeof v=='string'?v:v[S.lang=='en'?0:1];
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const md=s=>esc(s).replace(/~([^~]*)~/g,'<u>$1</u>').replace(/\^\{([^}]*)\}|\^(−?\d+|[A-Za-z+])/g,(m,a,b)=>`<sup>${a||b}</sup>`).replace(/_\{([^}]*)\}|_(\d+|[A-Za-z])/g,(m,a,b)=>`<sub>${a||b}</sub>`);
+const tn=i=>tx(TP[i-1].slice(1));
+const ok=q=>S.ans[q.i]==q.c;
+const mark=(q,r)=>{S.miss=S.miss.filter(i=>i!=q.i);if(!r)S.miss.push(q.i)};
+const opts=(q,pick,show)=>{const long=q.o.some(o=>tx(o).length>34);return `<div class="opts${long?' long':''}">${q.o.map((o,j)=>{const g=show&&j==q.c,b=show&&j==pick&&!g;return `<button data-j="${j}" aria-pressed="${j==pick}"${show?' disabled':''} class="${g?'ok':b?'no':!show&&j==pick?'pick':''}"><b>${'ABCD'[j]}</b><span class="${typeof o=='string'?'m':''}">${md(tx(o))}</span><em>${g?L('Correct','Верно'):b?L('Your answer','Твой ответ'):''}</em></button>`}).join('')}</div>`};
+const why=(q,open)=>`<details class="why"${open?' open':''}><summary>${L('Step-by-step solution','Решение по шагам')}</summary><ol>${tx(q.e).split(' // ').map(x=>`<li>${md(x)}</li>`).join('')}</ol>${q.tr?`<div class="trap"><p><b>${L('The trap:','Ловушка:')}</b> ${md(tx(q.tr))}</p><p><b>${L('Remember:','Запомни:')}</b> ${md(tx(q.r))}</p></div>`:''}</details>`;
+const abc=()=>`<div class="ab"><div class="row"><b>A = 0, …, Z = 25</b><button class="alt" data-k="-1" aria-label="${L('Smaller shift','Меньше сдвиг')}">−</button><span>k = ${S.k}</span><button class="alt" data-k="1" aria-label="${L('Larger shift','Больше сдвиг')}">+</button></div><div class="abc">${[...AL].map((c,i)=>`<span><b>${c}</b>${i}<em>${AL[(i+S.k)%26]}</em></span>`).join('')}</div></div>`;
+const cell=(q,n,now,c)=>`<button data-go="${n}" class="${c}${n==now?' now':''}" aria-label="${L('Question','Вопрос')} ${n+1}"${n==now?' aria-current="true"':''}>${n+1}</button>`;
+const center=v=>{const a=v.querySelector('.strip'),n=a&&a.querySelector('.now');if(n)a.scrollLeft=n.offsetLeft-a.offsetLeft-a.clientWidth/2+22;const b=v.querySelector('.pills'),m=b&&b.querySelector('[aria-pressed=true]');if(m)b.scrollLeft=m.offsetLeft-b.offsetLeft-b.clientWidth/2+m.offsetWidth/2};
+const sec={p:'practice',t:'top',r:'traps'};let lists={p:[],t:[],r:[]};
+const base={p:()=>B,t:()=>B.filter(q=>q.g),r:()=>Q.filter(q=>q.s=='t')};
+function build(k){const f=S[k].f,a=f=='miss'?Q:base[k]();lists[k]=a.filter(q=>f=='all'?!q.x:f=='miss'?S.miss.includes(q.i):f=='v'?q.v:f=='x'?q.x:f=='H'?q.d=='H':q.t==+f&&!q.x);if(f=='miss')lists[k].forEach(q=>delete S.ans[q.i]);if(S[k].c>=lists[k].length)S[k].c=0}
+const pill=(k,f,t)=>`<button data-f="${f}" data-s="${k}" aria-pressed="${S[k].f==f}">${t}</button>`;
+function quiz(k){const v=$('v-'+sec[k]),a=lists[k],c=S[k].c,q=a[c],dn=a.filter(q=>q.i in S.ans),r=dn.filter(ok).length;
+ const head={p:[L('Practice','Вопросы'),L('Answer, then read the solution. Wrong answers are collected in “Mistakes”.','Ответь и прочитай решение. Неверные ответы собираются в «Ошибки».')],t:[L('Top 50','Топ 50'),L('If there is little time, solve these 50 first.','Если времени мало, сначала реши эти 50.')],r:[L('30 exam traps','30 ловушек'),L('Every question has one tempting wrong answer. The solution shows the trap and a rule.','В каждом вопросе есть заманчивый неверный ответ. В решении — ловушка и правило.')]}[k];
+ const has=new Set(base[k]().filter(q=>!q.x).map(q=>q.t));
+ v.innerHTML=`<h1>${head[0]}</h1><p class="lead">${head[1]}</p><div class="pills">${pill(k,'all',L('All topics','Все темы'))}${k=='p'?pill(k,'miss',L('Mistakes','Ошибки')+(S.miss.length?' '+S.miss.length:''))+pill(k,'v',L('From your variants','Из твоих вариантов')):''}${TP.filter(t=>has.has(t[0])).map(t=>pill(k,t[0],tn(t[0]))).join('')}${k=='p'?pill(k,'H',L('Hard ones','Сложные'))+pill(k,'x',L('RSA and CRT','RSA и CRT')):''}</div>`+(q?`<div class="strip">${a.map((q,n)=>cell(q,n,c,q.i in S.ans?(ok(q)?'right':'wrong'):'')).join('')}</div><div class="bar"><i style="width:${dn.length/a.length*100}%"></i></div><p class="stat">${L(`${dn.length} of ${a.length} answered, ${r} correct`,`Отвечено ${dn.length} из ${a.length}, верно ${r}`)}${dn.length?`<button class="link" data-clear="${k}">${L('Clear','Очистить')}</button>`:''}</p>
+ <div class="paper" data-s="${k}"><p class="meta"><span>${tn(q.t)}</span><span>${{E:L('Easy','Лёгкий'),M:L('Medium','Средний'),H:L('Hard','Сложный')}[q.d]}</span>${q.v?`<b>${L('Like in your variant','Как в твоём варианте')}</b>`:''}${q.x?`<b>${L('Probably not on the exam','Скорее всего, не будет')}</b>`:''}</p><p class="q">${md(tx(q.q))}</p>${opts(q,S.ans[q.i],q.i in S.ans)}${q.t==10?abc():''}${why(q,q.i in S.ans)}<div class="foot"><button class="alt" data-step="-1"${c?'':' disabled'}>${L('Previous','Назад')}</button>${c<a.length-1?`<button class="${q.i in S.ans?'main':'alt'} r" data-step="1">${q.i in S.ans?L('Next','Дальше'):L('Skip','Пропустить')}</button>`:''}</div></div>`:`<div class="paper"><h2>${S[k].f=='miss'?L('No mistakes','Ошибок нет'):L('No questions','Вопросов нет')}</h2><p>${L('Choose another filter.','Выбери другой фильтр.')}</p></div>`);
+ center(v)}
+/* exams */
+let tick=0,sure=0,only=1;
+const left=()=>Math.max(0,S.ex.end-Date.now()),mmss=t=>{t=Math.ceil(t/1e3);return `${Math.floor(t/60)}:${String(t%60).padStart(2,'0')}`};
+function begin(n){S.ex={n,ids:Q.filter(q=>q.s=='m'+n&&(S.x||!q.x)).map(q=>q.i),ans:{},flag:{},c:0,end:Date.now()+MIN*6e4,done:0};sure=0;exam();scrollTo(0,0)}
+function finish(){const x=S.ex;if(!x||x.done)return;x.used=MIN*6e4-left();x.done=1;only=1;const r=x.ids.filter(i=>x.ans[i]==by[i].c).length;x.ids.forEach(i=>mark(by[i],x.ans[i]==by[i].c));S.best[x.n]=Math.max(S.best[x.n]||0,Math.round(r/x.ids.length*100));build('p');quiz('p');exam();save();scrollTo(0,0)}
+function exam(){const v=$('v-exams'),x=S.ex;clearInterval(tick);
+ if(!x){v.innerHTML=`<h1>${L('Mock exams','Пробные экзамены')}</h1><p class="lead">${L(`27 questions, ${MIN} minutes. Topics and answers are shown only after you finish.`,`27 вопросов, ${MIN} минут. Темы и ответы видны только после завершения.`)}</p><div class="cards">${[1,2,3,4].map(n=>`<div class="paper"><h2>${L('Exam','Экзамен')} ${n}</h2><p>${S.best[n]!=null?L(`Best result: ${S.best[n]}%`,`Лучший результат: ${S.best[n]}%`):L('Not taken yet','Ещё не пройден')}</p><button class="main" data-begin="${n}">${L('Start','Начать')}</button></div>`).join('')}</div><label class="chk"><input type="checkbox" id="xs"${S.x?' checked':''}><span>${L('Add 3 questions on RSA and the Chinese remainder theorem. The group chat says they will not be asked.','Добавить 3 вопроса на RSA и китайскую теорему об остатках. В групповом чате пишут, что их не будет.')}</span></label>`;return}
+ const qs=x.ids.map(i=>by[i]),N=qs.length;
+ if(x.done){const g=q=>x.ans[q.i]==q.c,t=qs.filter(g).length;
+  v.innerHTML=`<h1>${L('Exam','Экзамен')} ${x.n}: ${L('result','результат')}</h1><div class="res"><div><p class="score">${Math.round(t/N*100)}%</p><p class="lead">${L(`${t} of ${N} correct in ${mmss(x.used)}`,`${t} из ${N} верно за ${mmss(x.used)}`)}</p></div><div class="tp">${TP.map(p=>[p[0],qs.filter(q=>q.t==p[0])]).filter(a=>a[1].length).map(([p,a])=>{const r=a.filter(g).length;return `<div><span>${tn(p)}</span><div class="bar" style="display:block;padding:0"><i style="width:${r/a.length*100}%"></i></div><span>${r}/${a.length}</span></div>`}).join('')}</div></div><div class="row"><button class="main" data-x="again">${L('All exams','Все экзамены')}</button>${t<N?`<button class="alt" data-x="miss">${L('Practise my mistakes','Решать мои ошибки')}</button><button class="link" data-x="only">${only?L('Show all questions','Показать все вопросы'):L('Show only mistakes','Показать только ошибки')}</button>`:''}</div>${qs.map((q,n)=>only&&g(q)&&t<N?'':`<div class="paper rev"><p class="meta"><span>${L('Question','Вопрос')} ${n+1}</span><span>${tn(q.t)}</span>${q.i in x.ans?'':`<span>${L('Not answered','Нет ответа')}</span>`}</p><p class="q">${md(tx(q.q))}</p>${opts(q,x.ans[q.i],1)}${why(q,1)}</div>`).join('')}`;return}
+ if(!left())return finish();
+ const q=qs[x.c],n=Object.keys(x.ans).length;
+ v.innerHTML=`<div class="row"><h1>${L('Exam','Экзамен')} ${x.n}</h1><span class="clock" id="clock" role="timer">${mmss(left())}</span></div><div class="strip">${qs.map((q,n)=>cell(q,n,x.c,(q.i in x.ans?'done':'')+(x.flag[q.i]?' flag':''))).join('')}</div><p class="stat">${L(`${n} of ${N} answered`,`Отвечено ${n} из ${N}`)}</p><div class="paper"><p class="meta">${L('Question','Вопрос')} ${x.c+1} / ${N}</p><p class="q">${md(tx(q.q))}</p>${opts(q,x.ans[q.i],0)}<div class="foot"><button class="alt" data-step="-1"${x.c?'':' disabled'}>${L('Previous','Назад')}</button><button class="alt" data-x="flag">${x.flag[q.i]?L('Remove mark','Снять отметку'):L('Mark','Отметить')}</button>${x.c<N-1?`<button class="main r" data-step="1">${L('Next','Дальше')}</button>`:`<button class="main r" data-x="end">${L('Finish','Завершить')}</button>`}</div></div><p class="stat"><button class="link" data-x="end">${L('Finish exam','Завершить экзамен')}</button><button class="link" data-x="quit">${L('Cancel exam','Отменить экзамен')}</button><span role="status" id="msg"></span></p>`;
+ center(v);tick=setInterval(()=>{const t=left(),c=$('clock');if(!t)return finish();if(c)c.textContent=mmss(t)},500)}
+/* map */
+const XY={1:[40,0],8:[84,0],2:[40,1],3:[40,2],4:[26,3],9:[60,3],5:[26,4],6:[16,5],7:[49,5],10:[84,5]},ED=[[1,2],[2,3],[3,4],[3,9],[4,5],[5,6],[5,7],[8,10],[9,10],[4,10]],yy=l=>94-l*17.6;
+function map(){const pc=i=>{const a=B.filter(q=>q.t==i&&!q.x);return a.filter(ok).length/a.length*100};
+ $('has').innerHTML=`<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${ED.map(([a,b])=>`<line x1="${XY[a][0]}" y1="${yy(XY[a][1])}" x2="${XY[b][0]}" y2="${yy(XY[b][1])}"/>`).join('')}</svg>${TP.map(([i])=>`<button data-topic="${i}" style="left:${XY[i][0]}%;top:${yy(XY[i][1])}%">${tn(i).replace('эквивалентности','эквивалент&shy;ности')}<i style="width:${pc(i)}%"></i></button>`).join('')}`;
+ const a=B.filter(q=>!q.x),r=a.filter(ok).length;
+ $('prog').innerHTML=`<p class="big">${r} / ${a.length}</p><p class="lead">${L('practice questions solved correctly','вопросов решено верно')}</p><div class="row"><button class="main" data-go2="top">${L('Solve the top 50','Решать топ 50')}</button><button class="alt" data-go2="exams">${L('Take an exam','Сдать экзамен')}</button></div>`}
+/* cipher tool */
+const gcd=(a,b)=>b?gcd(b,a%b):a,mod=x=>(x%26+26)%26;
+function tool(full){const t=S.tool,bad=gcd(mod(t.a),26)!=1,inv=bad?0:[...Array(26).keys()].find(i=>mod(i*t.a)==1),w=t.w.toUpperCase().replace(/[^A-Z]/g,'').slice(0,24);
+ if(full)$('tool').innerHTML=`<h3 style="margin-top:0">${L('Try a cipher','Попробуй шифр')}</h3><p>${L('For the Caesar cipher take a = 1 and b = k.','Для шифра Цезаря возьми a = 1 и b = k.')}</p><div class="f"><label>${L('Word','Слово')}<input id="tw" value="${esc(t.w)}" maxlength="24" autocomplete="off"></label><label>a<input id="ta" type="number" min="1" max="25" value="${t.a}"></label><label>b<input id="tb" type="number" min="0" max="25" value="${t.b}"></label><label>${L('Action','Действие')}<select id="td"><option value="0">${L('Encrypt','Зашифровать')}</option><option value="1"${t.d?' selected':''}>${L('Decrypt','Расшифровать')}</option></select></label></div><div id="to" aria-live="polite"></div>`;
+ const f=x=>t.d?mod(inv*(x-t.b)):mod(t.a*x+t.b);
+ $('to').innerHTML=bad?`<p class="out">a = ${t.a}?</p><p>${L('This a has no inverse: gcd(a, 26) must be 1.','У такого a нет обратного: gcd(a, 26) должен быть 1.')}</p>`:`<p class="out">${[...w].map(c=>AL[f(AL.indexOf(c))]).join('')||'…'}</p>${t.d&&w?`<p>${t.a}<sup>−1</sup> ≡ ${inv} (mod 26)</p>`:''}<ol class="m" style="list-style:none;padding:0;margin:0">${[...w].map(c=>{const x=AL.indexOf(c);return `<li>${c} = ${x}: ${t.d?`${inv} · (${x} − ${t.b})`:`${t.a} · ${x} + ${t.b}`} ≡ ${f(x)} → ${AL[f(x)]}</li>`}).join('')}</ol>`}
+const V=[['map','Map','Карта'],['practice','Practice','Вопросы'],['exams','Exams','Экзамены'],['top','Top 50','Топ 50'],['traps','Traps','Ловушки'],['sheet','Cheat sheet','Шпаргалка']];
+function all(){document.documentElement.lang=S.lang;document.querySelectorAll('[data-lang]').forEach(b=>b.ariaPressed=b.dataset.lang==S.lang);
+ $('nav').innerHTML=V.map(([i,e,r])=>`<a href="#${i}">${L(e,r)}</a>`).join('');
+ document.querySelectorAll('.stack td').forEach(c=>{const h=c.closest('table').rows[0].cells[c.cellIndex];c.dataset.l=(h.querySelector('.'+S.lang)||h).textContent});
+ for(const k in sec)quiz(k);exam();map();tool(1);cur()}
+let view='map';
+function cur(){document.querySelectorAll('nav a').forEach(a=>{if(a.hash=='#'+view){a.setAttribute('aria-current','page');const n=$('nav');n.scrollLeft=a.offsetLeft-n.offsetLeft-n.clientWidth/2+a.offsetWidth/2}else a.removeAttribute('aria-current')})}
+function route(){const h=location.hash.slice(1);view=V.some(v=>v[0]==h)?h:/^s-\d+$/.test(h)?'sheet':'map';V.forEach(v=>$('v-'+v[0]).hidden=v[0]!=view);cur();if(view=='map')map();center($('v-'+view));if(h.startsWith('s-'))$(h)?.scrollIntoView();else scrollTo(0,0)}
+addEventListener('hashchange',route);
+const top_=v=>{const r=v.querySelector('.paper').getBoundingClientRect().top;if(r<100)scrollBy(0,r-190)};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,v=b.closest('main>div'),k=v&&{'v-practice':'p','v-top':'t','v-traps':'r'}[v.id],x=S.ex;
+ if(d.lang){S.lang=d.lang;all()}
+ else if(d.go2)location.hash=d.go2;
+ else if(d.topic){S.p={f:d.topic,c:0};build('p');quiz('p');location.hash='practice'}
+ else if(d.f){const pos=b.parentNode.scrollLeft;S[k]={f:d.f,c:0};build(k);quiz(k);v.querySelector('.pills').scrollLeft=pos}
+ else if(d.clear){lists[k].forEach(q=>delete S.ans[q.i]);S[k].c=0;quiz(k)}
+ else if(d.k){S.k=(S.k+ +d.k+26)%26;b.closest('.ab').outerHTML=abc();v.querySelector(`[data-k="${d.k}"]`)?.focus({preventScroll:true})}
+ else if(k&&(d.go||d.step||d.j)){const pos=v.querySelector('.pills').scrollLeft;
+  if(d.j){const q=lists[k][S[k].c];S.ans[q.i]=+d.j;mark(q,ok(q));for(const o in sec)if(o!=k)quiz(o)}else S[k].c=d.go?+d.go:S[k].c+ +d.step;
+  quiz(k);v.querySelector('.pills').scrollLeft=pos;if(d.step)top_(v);v.querySelector(d.j?'[data-step="1"]':'.now')?.focus({preventScroll:true})}
+ else if(d.begin)begin(+d.begin);
+ else if(d.x=='again'){S.ex=null;exam();scrollTo(0,0)}
+ else if(d.x=='miss'){S.p={f:'miss',c:0};build('p');quiz('p');location.hash='practice'}
+ else if(d.x=='only'){only=1-only;exam()}
+ else if(d.x=='flag'){const q=x.ids[x.c];x.flag[q]=x.flag[q]?0:1;exam()}
+ else if(d.x=='end'){const n=x.ids.length-Object.keys(x.ans).length;if(n&&sure!=1){sure=1;$('msg').textContent=L(`${n} questions have no answer. Press again to finish.`,`Без ответа: ${n}. Нажми ещё раз, чтобы завершить.`);return}finish()}
+ else if(d.x=='quit'){if(sure!=2){sure=2;$('msg').textContent=L('Your answers will be lost. Press again to cancel.','Ответы пропадут. Нажми ещё раз, чтобы отменить.');return}S.ex=null;sure=0;exam()}
+ else if(x&&(d.go||d.step||d.j)){if(d.j)x.ans[x.ids[x.c]]=+d.j;else x.c=d.go?+d.go:x.c+ +d.step;sure=0;exam();if(d.step)scrollTo(0,0);v.querySelector(d.j?'.pick':'.now')?.focus({preventScroll:true})}
+ else return;
+ save()});
+document.addEventListener('input',e=>{const i=e.target.id;if(i=='xs')S.x=e.target.checked;else if(i=='tw')S.tool.w=e.target.value;else if(i=='ta')S.tool.a=Math.trunc(+e.target.value)||0;else if(i=='tb')S.tool.b=Math.trunc(+e.target.value)||0;else if(i=='td')S.tool.d=+e.target.value;else return;if(i!='xs')tool();save()});
+const start=d=>{try{take(JSON.parse(localStorage.getItem(KEY)))}catch(e){}take(d);for(const k in sec)build(k);all();route()};
+start();
+}</script></body></html>
