@@ -1,13 +1,23 @@
 ## Logical equivalences and inference || Логические равносильности и правила вывода
+@laws
 T Law || Закон ¦ Formula || Формула
+| Identity || Тождество ¦ p ∧ T ≡ p; p ∨ F ≡ p
+| Domination || Доминирование ¦ p ∨ T ≡ T; p ∧ F ≡ F
+| Complement (negation) || Дополнение (отрицание) ¦ p ∨ ¬p ≡ T; p ∧ ¬p ≡ F
+| Idempotent || Идемпотентность ¦ p ∨ p ≡ p; p ∧ p ≡ p
+| Absorption || Поглощение ¦ p ∨ (p ∧ q) ≡ p; p ∧ (p ∨ q) ≡ p
+| Commutative || Переместительный ¦ p ∨ q ≡ q ∨ p; p ∧ q ≡ q ∧ p
 | Implication || Импликация ¦ p → q ≡ ¬p ∨ q
 | Negation of implication || Отрицание импликации ¦ ¬(p → q) ≡ p ∧ ¬q
 | Contrapositive || Контрапозиция ¦ p → q ≡ ¬q → ¬p
 | De Morgan || Де Морган ¦ ¬(p ∧ q) ≡ ¬p ∨ ¬q; ¬(p ∨ q) ≡ ¬p ∧ ¬q
 | Distributive || Распределительный ¦ p ∨ (q ∧ r) ≡ (p ∨ q) ∧ (p ∨ r); p ∧ (q ∨ r) ≡ (p ∧ q) ∨ (p ∧ r)
-| Associative || Сочетательный ¦ (p ∨ q) ∨ r ≡ p ∨ (q ∨ r)
+| Associative || Сочетательный ¦ (p ∨ q) ∨ r ≡ p ∨ (q ∨ r); (p ∧ q) ∧ r ≡ p ∧ (q ∧ r)
 | Double negation || Двойное отрицание ¦ ¬¬p ≡ p
 | Biconditional || Эквиваленция ¦ p ↔ q ≡ (p → q) ∧ (q → p)
+| Exportation || Экспортация ¦ p → (q → r) ≡ (p ∧ q) → r
+| Removing the opposite || Удаление противоположного ¦ p ∨ (¬p ∧ q) ≡ p ∨ q; p ∧ (¬p ∨ q) ≡ p ∧ q
+| XOR ¦ p ⊕ q ≡ (p ∧ ¬q) ∨ (¬p ∧ q)
 T p ¦ q ¦ p ∧ q ¦ p ∨ q ¦ p ⊕ q ¦ p → q ¦ p ↔ q
 | T ¦ T ¦ T ¦ T ¦ F ¦ T ¦ T
 | T ¦ F ¦ F ¦ T ¦ T ¦ F ¦ F
@@ -74,13 +84,20 @@ T Element || Элемент ¦ Meaning || Смысл ¦ How many || Скольк
 - φ(p) = p − 1; φ(n) = n(1 − 1/p)(1 − 1/q)… for distinct primes. φ(36) = 12. || φ(p) = p − 1; φ(n) = n(1 − 1/p)(1 − 1/q)… по различным простым. φ(36) = 12.
 - Extra, Chinese remainder theorem: x ≡ 1 (mod 3), x ≡ 2 (mod 5). Write x = 1 + 3t, then 3t ≡ 1 (mod 5), t = 2, x ≡ 7 (mod 15). || Дополнительно, китайская теорема об остатках: x ≡ 1 (mod 3), x ≡ 2 (mod 5). Пишем x = 1 + 3t, тогда 3t ≡ 1 (mod 5), t = 2, x ≡ 7 (mod 15).
 ## Boolean algebra || Булева алгебра
+@laws
 T Law || Закон ¦ Formula || Формула
+| Identity || Тождество ¦ x · 1 = x; x + 0 = x
 | Idempotent || Идемпотентность ¦ x + x = x; xx = x
-| Domination || Поглощающие константы ¦ x + 1 = 1; x · 0 = 0
+| Domination || Доминирование ¦ x + 1 = 1; x · 0 = 0
 | Complement || Дополнение ¦ x + ~x~ = 1; x~x~ = 0
+| Double negation || Двойное отрицание ¦ ~~x~~ = x
 | Absorption || Поглощение ¦ x + xy = x; x(x + y) = x
-| Distributive || Распределительный ¦ x + yz = (x + y)(x + z)
+| Removing the opposite || Удаление противоположного ¦ x + ~x~y = x + y; x(~x~ + y) = xy
+| Commutative || Переместительный ¦ x + y = y + x; xy = yx
+| Associative || Сочетательный ¦ (x + y) + z = x + (y + z); (xy)z = x(yz)
+| Distributive || Распределительный ¦ x(y + z) = xy + xz; x + yz = (x + y)(x + z)
 | De Morgan || Де Морган ¦ ~x + y~ = ~x~ · ~y~; ~xy~ = ~x~ + ~y~
+| XOR ¦ x ⊕ y = x~y~ + ~x~y
 T x ¦ y ¦ AND ¦ OR ¦ XOR ¦ NAND ¦ NOR
 | 0 ¦ 0 ¦ 0 ¦ 0 ¦ 0 ¦ 1 ¦ 1
 | 0 ¦ 1 ¦ 0 ¦ 1 ¦ 1 ¦ 1 ¦ 0

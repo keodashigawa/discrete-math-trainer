@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Discrete math trainer</title>
-<meta name="description" content="Bilingual (English and Russian) exam trainer for a first-year discrete mathematics course: a Hasse diagram of topics, practice questions with step-by-step solutions, four timed mock exams, a top 50 set, common traps and a cheat sheet with a cipher tool. Indigo page with cobalt, cyan and violet. Also: quiz, mock test, revision, logic, relations, modular arithmetic, cryptography.">
+<meta name="description" content="Bilingual (English and Russian) exam trainer for a first-year discrete mathematics course: a Hasse diagram of topics, practice questions with step-by-step solutions, four timed mock exams, a top 50 set, common traps, a cheat sheet with a cipher tool, and lessons with spaced repetition and a quiz for learning the laws of logic and Boolean algebra by heart. Indigo page with cobalt, cyan and violet. Also: quiz, mock test, revision, logic, relations, modular arithmetic, cryptography.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@600;700&family=STIX+Two+Text:wght@400;500;600&display=swap" rel="stylesheet">
@@ -34,6 +34,19 @@ input,select{border:2px solid var(--rule);background:var(--paper);padding:6px 12
 .link{padding:0 4px;text-decoration:underline;text-underline-offset:3px;font-weight:500;color:var(--cob)}
 sup,sub{font-size:.72em;line-height:0}u{text-decoration:none;border-top:1.5px solid;padding-top:1px}
 .paper{background:var(--paper);border:1px solid var(--rule);border-radius:16px;padding:clamp(18px,3vw,32px)}
+.dd{padding-top:2px}
+/* laws */
+.lw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px 48px;align-items:center;margin:8px 0 36px}.lw h3{margin-top:0}.lw .big{margin-top:0}.bar.two{display:flex;height:12px;border-radius:6px}.bar.two i+i{background:#818cf8}
+.brg{margin:0 0 12px}.brg td{text-align:center;padding:8px 2px;font-size:21px;border-bottom:0}.brg th{padding:8px 8px 8px 0;border-bottom:0;font-size:15px}.brg tr+tr td{color:var(--vio)}
+.les{margin:0 0 40px}.les>div{display:grid;grid-template-columns:40px minmax(0,1fr) 150px 120px;gap:8px 18px;align-items:center;padding:16px 0;border-top:1px solid var(--rule)}.les>div>b{font:700 24px/1 var(--head);color:var(--cob)}.les h3{margin:0}.les p{margin:2px 0 8px;color:var(--mute)}.les .bar{max-width:420px;margin:0}
+.how{margin-top:40px}.how ul{max-width:74ch}.how a{color:var(--cob)}
+.lhead{justify-content:space-between;margin-bottom:8px}.step{max-width:820px;margin:18px auto 0;outline:0}
+.twin{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px;margin:0 0 16px}.twin div{background:var(--soft);border-radius:12px;padding:14px 18px;display:grid;gap:8px;align-content:start}.twin p{margin:0;font-size:14px;font-weight:600;color:var(--mute)}.twin .m{font-size:22px}
+.hook{margin:0;display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px 16px;max-width:72ch}.hook dt{color:var(--mute);font-weight:500}.hook dd{margin:0}
+.fill.m{font-size:clamp(23px,3.4vw,30px);display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:18px 0;max-width:none}.slot{flex:1 1 220px;min-height:60px;border-bottom:3px solid var(--cob);background:var(--soft);border-radius:10px 10px 0 0;padding:10px 14px;display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px}.slot i{font-style:normal}.slot.ok{background:var(--okb);border-color:var(--ok)}.slot.no{background:var(--nob);border-color:var(--no)}
+.keys{display:grid;grid-template-columns:repeat(auto-fill,minmax(47px,1fr));gap:8px;max-width:520px}.keys button{min-height:52px;padding:4px;font-size:22px;background:var(--paper);border:2px solid var(--rule)}.keys button:active{background:var(--soft)}
+.say{margin-top:16px;padding:14px 18px;border-radius:12px;background:var(--soft)}.say.ok{background:var(--okb)}.say.no{background:var(--nob)}.say p{margin:6px 0 0}.say .m{font-size:21px}
+.miss{list-style:none;padding:0;margin:0}.miss li{display:grid;gap:2px;padding:10px 0;border-top:1px solid var(--rule)}.miss .m{font-size:20px}.miss li>span:last-child{color:var(--mute)}
 /* map */
 #v-map{background:var(--night);color:#fff}
 .map{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:20px 56px;align-items:center}
@@ -83,7 +96,7 @@ th,td{text-align:left;vertical-align:top;padding:10px 16px 10px 0;border-bottom:
 #v-sheet section{margin-bottom:14px}#v-sheet td{font-size:16px}#v-sheet section:last-child ol{columns:2;column-gap:40px}#v-sheet section:last-child li{break-inside:avoid}
 .inv{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;max-width:680px;margin:8px 0 18px}.inv span{text-align:center;background:var(--soft);border-radius:8px;padding:6px 0;display:grid}.inv small{font-size:15px;color:var(--vio);font-weight:600}
 #tool{background:var(--soft);border-radius:14px;padding:18px;margin:20px 0}#tool .f{display:grid;grid-template-columns:2fr 1fr 1fr 1.4fr;gap:10px}#tool label{font-size:14px;font-weight:500}#tool .out{font:700 26px/1.3 var(--head);margin:16px 0 6px;overflow-wrap:anywhere}
-@media(max-width:860px){.map,.res{grid-template-columns:minmax(0,1fr)}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.audit{grid-template-columns:minmax(0,1fr)}header .in{padding-top:8px}header strong{flex:1}nav{order:3;flex:1 0 100%}nav a{padding:0 11px;line-height:46px}
+@media(max-width:860px){.lw{grid-template-columns:minmax(0,1fr)}.les>div{grid-template-columns:30px minmax(0,1fr) auto}.les>div>b{grid-row:1/3;align-self:start;padding-top:2px}.les>div>div{grid-column:2/4}.les>div>span{grid-column:2}.hook{grid-template-columns:minmax(0,1fr);gap:2px}.hook dd{margin-bottom:10px}.map,.res{grid-template-columns:minmax(0,1fr)}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.audit{grid-template-columns:minmax(0,1fr)}header .in{padding-top:8px}header strong{flex:1}nav{order:3;flex:1 0 100%}nav a{padding:0 11px;line-height:46px}
 .stack thead{display:none}.stack tr{display:grid;padding-block:14px;border-bottom:1px solid var(--rule)}.stack td{border:0;padding:3px 0}.stack td:not(:first-child)::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
 @media(max-width:600px){.opts{grid-template-columns:minmax(0,1fr)}.has{height:500px}.has button{font-size:13px;padding-inline:4px}table{font-size:14px}th,td{padding-right:9px}#v-sheet td{font-size:15px}.pills{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:4px 16px;scrollbar-width:none}.pills button{flex:none}.inv{grid-template-columns:repeat(6,minmax(0,1fr))}#tool .f{grid-template-columns:repeat(2,minmax(0,1fr))}#v-sheet section:last-child ol{columns:1}.tp div{grid-template-columns:118px minmax(0,1fr) 36px}.tp span{font-size:14px}}
 @media print{header,.toc,#tool{display:none!important}.paper{border:0;padding:8px 0}body{background:#fff;color:#000}}
@@ -95,19 +108,19 @@ th,td{text-align:left;vertical-align:top;padding:10px 16px 10px 0;border-bottom:
 <p class="lead"><span class="en">The priority follows the lectures and your variants. Nobody here has seen the real exam.</span><span class="ru">Приоритет выбран по лекциям и твоим вариантам. Настоящий экзамен здесь никто не видел.</span></p>
 <div class="audit"><div class="paper"><h2><span class="en">Taken from your variants</span><span class="ru">Взято из твоих вариантов</span></h2><ul><li><span class="en">Prove p → (q → r) ≡ (p ∧ q) → r with logical laws: the proof step by step and two similar formulas.</span><span class="ru">Доказать p → (q → r) ≡ (p ∧ q) → r по законам: доказательство по шагам и две похожие формулы.</span></li><li><span class="en">Find (A \ B) ∪ (C<sup>c</sup> ∩ A): the same expression with three different collections of sets, because the screenshot does not show the sets.</span><span class="ru">Найти (A \ B) ∪ (C<sup>c</sup> ∩ A): то же выражение с тремя разными наборами множеств, потому что самих множеств на скриншоте не видно.</span></li></ul></div>
 <div class="paper"><h2><span class="en">Left out</span><span class="ru">Не включено</span></h2><ul><li><span class="en">All of Quiz 3: Java and HTML, juice, passwords, roulette, Linda’s 33 hours, exam questions, cars, binomial identity, bit strings. This is combinatorics.</span><span class="ru">Весь Quiz 3: Java и HTML, соки, пароли, рулетка, 33 часа Линды, выбор вопросов, машины, биномиальное тождество, битовые строки. Это комбинаторика.</span></li><li><span class="en">Lecture 7 (combinatorics) and lecture 8 (methods of proof and induction).</span><span class="ru">Лекция 7 (комбинаторика) и лекция 8 (методы доказательства и индукция).</span></li><li><span class="en">The group chat says that RSA and the Chinese remainder theorem will not be asked. They are kept apart, under “RSA and CRT”.</span><span class="ru">В групповом чате пишут, что RSA и китайской теоремы об остатках не будет. Они лежат отдельно, в разделе «RSA и CRT».</span></li></ul></div></div></div></div></div>
-<div id="v-practice" class="in" hidden></div><div id="v-exams" class="in" hidden></div><div id="v-top" class="in" hidden></div><div id="v-traps" class="in" hidden></div>
+<div id="v-laws" class="in" hidden></div><div id="v-practice" class="in" hidden></div><div id="v-exams" class="in" hidden></div><div id="v-top" class="in" hidden></div><div id="v-traps" class="in" hidden></div>
 <div id="v-sheet" class="in" hidden><h1><span class="en">Cheat sheet</span><span class="ru">Шпаргалка</span></h1><div class="toc">__TOC__</div>__SHEET__</div>
 </main>
 <script>{
 const Q=__DATA__,TP=__TOPICS__,KEY='dm-trainer-1',MIN=45,AL='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 const $=i=>document.getElementById(i),by={};Q.forEach(q=>by[q.i]=q);
 const B=Q.filter(q=>q.s=='b');
-let S={lang:'en',ans:{},miss:[],p:{f:'all',c:0},t:{f:'all',c:0},r:{f:'all',c:0},ex:null,best:{},x:false,k:3,tool:{w:'EXAM',a:5,b:8,d:0}};
+let S={lang:'en',ans:{},miss:[],p:{f:'all',c:0},t:{f:'all',c:0},r:{f:'all',c:0},ex:null,best:{},x:false,k:3,tool:{w:'EXAM',a:5,b:8,d:0},lv:{},ls:null,lq:{}};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-const take=d=>{if(d&&d.ans&&Array.isArray(d.miss)){S={...S,...d};S.miss=S.miss.filter(i=>by[i]);if(S.ex&&!S.ex.ids.every(i=>by[i]))S.ex=null}};
+const take=d=>{if(d&&d.ans&&Array.isArray(d.miss)){S={...S,...d};S.miss=S.miss.filter(i=>by[i]);if(S.ex&&!S.ex.ids.every(i=>by[i]))S.ex=null;for(const i in S.lv)if(!FB[i])delete S.lv[i];if(S.ls&&!S.ls.q.every(q=>FB[q.id]||LW[q.id]))S.ls=null}};
 const L=(en,ru)=>S.lang=='en'?en:ru,tx=v=>typeof v=='string'?v:v[S.lang=='en'?0:1];
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-const md=s=>esc(s).replace(/~([^~]*)~/g,'<u>$1</u>').replace(/\^\{([^}]*)\}|\^(−?\d+|[A-Za-z+])/g,(m,a,b)=>`<sup>${a||b}</sup>`).replace(/_\{([^}]*)\}|_(\d+|[A-Za-z])/g,(m,a,b)=>`<sub>${a||b}</sub>`);
+const md=s=>esc(s).replace(/~~([^~]+)~~/g,'<u class="dd"><u>$1</u></u>').replace(/~([^~]*)~/g,'<u>$1</u>').replace(/\^\{([^}]*)\}|\^(−?\d+|[A-Za-z+])/g,(m,a,b)=>`<sup>${a||b}</sup>`).replace(/_\{([^}]*)\}|_(\d+|[A-Za-z])/g,(m,a,b)=>`<sub>${a||b}</sub>`);
 const tn=i=>tx(TP[i-1].slice(1));
 const ok=q=>S.ans[q.i]==q.c;
 const mark=(q,r)=>{S.miss=S.miss.filter(i=>i!=q.i);if(!r)S.miss.push(q.i)};
@@ -140,6 +153,86 @@ function exam(){const v=$('v-exams'),x=S.ex;clearInterval(tick);
  const q=qs[x.c],n=Object.keys(x.ans).length;
  v.innerHTML=`<div class="row"><h1>${L('Exam','Экзамен')} ${x.n}</h1><span class="clock" id="clock" role="timer">${mmss(left())}</span></div><div class="strip">${qs.map((q,n)=>cell(q,n,x.c,(q.i in x.ans?'done':'')+(x.flag[q.i]?' flag':''))).join('')}</div><p class="stat">${L(`${n} of ${N} answered`,`Отвечено ${n} из ${N}`)}</p><div class="paper"><p class="meta">${L('Question','Вопрос')} ${x.c+1} / ${N}</p><p class="q">${md(tx(q.q))}</p>${opts(q,x.ans[q.i],0)}<div class="foot"><button class="alt" data-step="-1"${x.c?'':' disabled'}>${L('Previous','Назад')}</button><button class="alt" data-x="flag">${x.flag[q.i]?L('Remove mark','Снять отметку'):L('Mark','Отметить')}</button>${x.c<N-1?`<button class="main r" data-step="1">${L('Next','Дальше')}</button>`:`<button class="main r" data-x="end">${L('Finish','Завершить')}</button>`}</div></div><p class="stat"><button class="link" data-x="end">${L('Finish exam','Завершить экзамен')}</button><button class="link" data-x="quit">${L('Cancel exam','Отменить экзамен')}</button><span role="status" id="msg"></span></p>`;
  center(v);tick=setInterval(()=>{const t=left(),c=$('clock');if(!t)return finish();if(c)c.textContent=mmss(t)},500)}
+/* laws: learn, repeat, quiz */
+const W=__LAWS__,LW={},F=[],FB={};W.l.forEach(l=>{LW[l.i]=l;l.f.forEach((f,j)=>{const o={...f,l,id:l.i+j};F.push(o);FB[o.id]=o})});
+const HR=36e5,GAP=[0,HR/6,20*HR,72*HR,168*HR],DONE=3;
+const lv=i=>S.lv[i]||[0,0],isDue=f=>lv(f.id)[0]&&lv(f.id)[1]<=Date.now(),dueF=()=>F.filter(isDue);
+const mt=s=>md(s).replace(/[∧∨¬⊕≡]/g,'<span class="m">$&</span>');
+const mix=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const apart=a=>{a=mix(a);const l=x=>x.l||x;for(let i=1;i<a.length;i++)if(l(a[i])==l(a[i-1])){const j=a.findIndex((x,n)=>n>i&&l(x)!=l(a[i]));if(j>0)[a[i],a[j]]=[a[j],a[i]]}return a};
+const eq=n=>n=='l'?'≡':'=',full=f=>`<span class="m">${md(f.a)} ${eq(f.n)} ${md(f.b)}</span>`,NT={l:['Logic','Логика'],b:['Boolean algebra','Булева алгебра']};
+const nrm=s=>s.replace(/~~([^~]+)~~/g,'¬¬($1)').replace(/~([^~]+)~/g,'¬($1)').replace(/·/g,'∧').replace(/\+/g,'∨').replace(/1/g,'T').replace(/0/g,'F').replace(/\s/g,'');
+const BO=['↔','→','∨⊕','∧'];
+function val(s,e,im){let i=0;const ex=l=>{if(l==4)return at();let a=ex(l+1);for(;;){const c=s[i];if(c&&BO[l].includes(c)){i++;const b=ex(l==1?1:l+1);a=l==0?a==b:l==1?!a||b:c=='∨'?a||b:c=='⊕'?a!=b:a&&b}else if(im&&l==3&&c&&'xyzTF¬('.includes(c)){const b=at();a=a&&b}else return a}},
+ at=()=>{const c=s[i++];if(c=='¬')return !at();if(c=='('){const r=ex(0);if(s[i++]!=')')throw 0;return r}if(c=='T'||c=='F')return c=='T';if(c in e)return e[c];throw 0},r=ex(0);if(i<s.length)throw 0;return r}
+/* ok: the law; form: equal value, other shape; part: not a formula yet; no: wrong, with a counterexample */
+function judge(f,tk){const im=f.n=='b',g=tk.map(nrm).join(''),a=nrm(f.a),V=[...(im?'xyz':'pqr')];let d=null;
+ try{for(let m=0;m<8;m++){const e={};V.forEach((c,i)=>e[c]=!(m>>i&1));const l=val(a,e,im),r=val(g,e,im);if(l!=r&&!d)d={e:V.filter(c=>(a+g).includes(c)).map(c=>[c,+e[c]]),l:+l,r:+r}}}catch(x){return{r:'part'}}
+ if(d)return{r:'no',d};const t=tk.filter(c=>c!='·'),w=f.b.match(/~\w~|[^\s·]/g),so=a=>a.filter(c=>!'()'.includes(c)).sort().join();
+ return{r:(f.x?t.join()==w.join():so(t)==so(w))?'ok':'form'}}
+const keys=f=>{const b=f.n=='b',v=[...(b?'xyz':'pqr')].filter((c,i)=>i<2||f.a.includes(c));return b?[...v,...v.map(c=>`~${c}~`),'+','·','(',')','1','0']:[...v,'¬','∧','∨','→','(',')','T','F']};
+function lesson(u){const a=W.l.filter(l=>l.u==u),q=[],end=[];a.forEach(l=>{const f=F.filter(x=>x.l==l),L=f.filter(x=>x.n=='l'),B=f.filter(x=>x.n=='b'),now=[L[0],...B.slice(-1)];q.push({t:'r',id:l.i},...now.map(x=>({t:'b',id:x.id})));const r=f.filter(x=>!now.includes(x));end.push(...(r.length?r:now.slice(-1)))});
+ S.ls={k:'l',u,q:[...q,...apart(end).map(x=>({t:'b',id:x.id}))],c:0,tk:[],n:0,ok:0,bad:[]}}
+const repeat=a=>S.ls={k:'r',q:apart(a).map(x=>({t:'b',id:x.id})),c:0,tk:[],n:0,ok:0,bad:[]};
+function lquiz(sc,all){const P=F.filter(f=>sc=='all'||f.n==sc);let a=mix(P);if(!all){const one=a.filter((f,i)=>a.findIndex(g=>g.l==f.l)==i);a=[...one,...a.filter(f=>!one.includes(f))].slice(0,12)}
+ const used=new Set(),T=mix(['b','o','n','s']);
+ const q=apart(a).map((f,i)=>{let t=T[i%4];const n=f.n,names=()=>mix([f.l.i,...mix(W.l.filter(l=>l!=f.l&&l.f.some(x=>x.n==n))).slice(0,3).map(l=>l.i)]);
+  if(t=='s'){const j=f.l.s.findIndex((s,j)=>s[0]==n&&!used.has(f.l.i+j));if(j>=0){used.add(f.l.i+j);return{t,id:f.id,j,o:names()}}t='n'}
+  if(t=='n'&&f.l.i!='xor')return{t,id:f.id,o:names()};
+  return t=='o'?{t,id:f.id,o:mix([f.b,...f.w])}:{t:'b',id:f.id}});
+ S.ls={k:'q',sc,all,q,c:0,tk:[],n:0,ok:0,bad:[]}}
+/* spaced repetition: the level grows only when the formula was due */
+function grade(good,typed){const s=S.ls,q=s.q[s.c],i=q.id,[l,t]=lv(i),now=Date.now();
+ if(!q.re){s.n++;if(good)s.ok++;else if(!s.bad.includes(i))s.bad.push(i)}
+ if(good){if(typed){if(q.re)S.lv[i]=[1,now+GAP[1]];else if(!l&&s.k!='q')S.lv[i]=[1,now+GAP[1]];else if(l&&t<=now){const m=Math.min(4,l+1);S.lv[i]=[m,now+GAP[m]]}}}
+ else{if(l)S.lv[i]=[1,s.k=='q'?now:now+GAP[1]];if(s.k!='q')s.q.splice(Math.min(s.c+4,s.q.length),0,{t:'b',id:i,re:1})}}
+const ago=ms=>{const m=Math.max(1,Math.ceil(ms/6e4));return m<60?L(`${m} min`,`${m} мин`):m<1440?L(`${Math.round(m/60)} h`,`${Math.round(m/60)} ч`):L(`${Math.round(m/1440)} d`,`${Math.round(m/1440)} дн.`)};
+let seen=-1,qs_='all';
+function laws(){const v=$('v-laws'),s=S.ls;if(!s)return lhome(v);if(s.c>=s.q.length)return lend(v,s);
+ const q=s.q[s.c],f=FB[q.id],l=f?f.l:LW[q.id],st=s.st,head={l:()=>`${L('Lesson','Урок')} ${s.u+1}: ${tx(W.u[s.u])}`,r:()=>L('Repetition','Повторение'),q:()=>L('Quiz','Квиз')}[s.k]();
+ let h='';
+ if(q.t=='r'){const c=n=>{const a=l.f.filter(f=>f.n==n);return a.length?`<div><p>${tx(NT[n])}</p>${a.map(full).join('')}</div>`:''};
+  h=`<h2>${tx(l.n)}</h2><div class="twin">${c('l')}${c('b')}</div>${l.f.filter(f=>f.n=='l').length>1?`<p class="lead">${mt(L('The second line comes from the first: swap ∧ with ∨ and T with F (· with +, 1 with 0). Learn one line and you have both.','Вторая строка получается из первой: поменяй ∧ и ∨, T и F (· и +, 1 и 0). Выучи одну строку и получишь обе.'))}</p>`:''}<dl class="hook"><dt>${L('Remember','Запомни')}</dt><dd><b>${mt(tx(l.h))}</b></dd><dt>${L('Why','Почему')}</dt><dd>${mt(tx(l.w))}</dd><dt>${L('Do not mix up','Не путай')}</dt><dd>${mt(tx(l.t))}</dd></dl><div class="foot"><button class="main" data-l="next">${L('Hide it and write from memory','Закрыть и записать по памяти')}</button></div>`}
+ else{const say=(t,c)=>`<div class="say ${c}" role="status">${t}</div>`,ans=`<p>${full(f)}</p><p>${mt(tx(l.h))}</p>`;let b='';
+  if(q.t=='b'){const end=st&&(st.r=='ok'||st.r=='no'||st.r=='idk'),tf=x=>f.n=='b'?x:x?'T':'F';
+   h=`<p class="meta"><span>${tx(NT[f.n])}</span><span>${tx(l.n)}</span>${q.re?`<b>${L('Once more','Ещё раз')}</b>`:''}</p><p class="q">${L('Finish the formula','Допиши формулу')}</p><p class="fill m"><span>${md(f.a)} ${eq(f.n)}</span><span class="slot${end?st.r=='ok'?' ok':' no':''}" aria-live="polite">${s.tk.map(t=>`<i>${md(t)}</i>`).join('')||(end?'…':'')}</span></p>`;
+   if(!end)b=`<div class="keys">${keys(f).map(k=>`<button class="m" data-key="${k}">${md(k)}</button>`).join('')}</div>${st?say(st.r=='part'?L('The formula is not complete yet. Check the signs and brackets.','Формула ещё не закончена. Проверь знаки и скобки.'):L('The value is the same, but the law has another form. Try again.','Значение такое же, но закон записывают по-другому. Попробуй ещё раз.'),''):''}<div class="foot"><button class="main" data-l="check"${s.tk.length?'':' disabled'}>${L('Check','Проверить')}</button><button class="alt" data-l="del"${s.tk.length?'':' disabled'}>${L('Erase','Стереть')}</button><button class="link r" data-l="idk">${L('I do not remember','Не помню')}</button></div>`;
+   else b=st.r=='ok'?say(`<b>${L('Correct','Верно')}</b>`,'ok'):say(`<b>${st.r=='no'?L('Not right. The law is:','Неверно. Закон такой:'):L('The law is:','Закон такой:')}</b>${ans}${st.d?`<p>${L('Check your version:','Проверь свой вариант:')} ${st.d.e.map(([c,x])=>`${c} = ${tf(x)}`).join(', ')}. ${L(`The left side is ${tf(st.d.l)}, yours is ${tf(st.d.r)}.`,`Слева ${tf(st.d.l)}, у тебя ${tf(st.d.r)}.`)}</p>`:''}`,'no')}
+  else{const stp=q.t=='s'&&l.s[q.j],right=q.t=='o'?f.b:l.i,c=q.o.indexOf(right);
+   h=`<p class="meta"><span>${tx(NT[f.n])}</span></p><p class="q">${q.t=='o'?L('Which right side makes it a law?','Какая правая часть верная?'):q.t=='n'?L('What is this law called?','Как называется этот закон?'):L('Which law gives this step?','Какой закон даёт этот шаг?')}</p><p class="fill m"><span>${q.t=='o'?`${md(f.a)} ${eq(f.n)} ?`:stp?`${md(stp[1])} ${eq(f.n)} ${md(stp[2])}`:`${md(f.a)} ${eq(f.n)} ${md(f.b)}`}</span></p>${opts({o:q.t=='o'?q.o:q.o.map(i=>LW[i].n),c},st?.p,!!st)}`;
+   if(st)b=say(`<b>${st.p==c?L('Correct','Верно'):q.t=='o'?L('Not right. The law is:','Неверно. Закон такой:'):`${L('Right answer:','Правильный ответ:')} ${tx(l.n)}`}</b>${ans}`,st.p==c?'ok':'no')}
+  h+=b;if(b.includes('say ok')||b.includes('say no'))h+=`<div class="foot"><button class="main" data-l="next">${L('Next','Дальше')}</button></div>`}
+ v.innerHTML=`<div class="row lhead"><b>${head}</b><span>${s.c+1} / ${s.q.length}</span><button class="link" data-l="quit">${L('Leave','Выйти')}</button></div><div class="bar"><i style="width:${s.c/s.q.length*100}%"></i></div><div class="paper step">${h}</div>`}
+function lhome(v){const d=dueF(),n=F.length,kn=F.filter(f=>lv(f.id)[0]>=DONE).length,be=F.filter(f=>lv(f.id)[0]).length-kn,nx=W.u.findIndex((u,i)=>F.some(f=>f.l.u==i&&!lv(f.id)[0])),soon=F.filter(f=>lv(f.id)[0]&&!isDue(f)).map(f=>lv(f.id)[1]);seen=d.length;
+ const R=`<button class="${d.length?'main':'alt'}" data-l="rep">${d.length?L(`Repeat ${d.length} now`,`Повторить сейчас: ${d.length}`):L('Repeat everything early','Повторить всё заранее')}</button>`,N=nx<0?'':`<button class="${d.length?'alt':'main'}" data-u="${nx}">${L(`Start lesson ${nx+1}`,`Начать урок ${nx+1}`)}</button>`;
+ const how=v.querySelector('.how')?.open;
+ v.innerHTML=`<h1>${L('Learn the laws by heart','Выучи законы наизусть')}</h1><p class="lead">${L('Read a law, hide it and write it from memory. The trainer asks again after 10 minutes, the next day and 3 days later. The quiz comes last.','Прочитай закон, закрой его и запиши по памяти. Тренажёр спросит снова через 10 минут, на следующий день и ещё через 3 дня. Квиз — в конце.')}</p>
+ <div class="lw"><div><p class="big">${kn} / ${n}</p><p class="lead">${L('formulas remembered','формул запомнил')}</p><div class="bar two"><i style="width:${kn/n*100}%"></i><i style="width:${be/n*100}%"></i></div><p class="stat">${L(`In progress: ${be}. New: ${n-kn-be}.`,`В процессе: ${be}. Новых: ${n-kn-be}.`)}${!d.length&&soon.length?' '+L(`Next repetition in ${ago(Math.min(...soon)-Date.now())}.`,`Следующее повторение через ${ago(Math.min(...soon)-Date.now())}.`):''}</p><div class="row">${d.length?R+N:N+(be+kn?R:'')}</div></div>
+ <div class="paper"><h3>${L('One law, two notations','Один закон, две записи')}</h3><table class="brg"><tbody>${[['l',['∧','∨','¬p','T','F','≡']],['b',['·','+','~x~','1','0','=']]].map(([k,a])=>`<tr><th scope="row">${tx(NT[k])}</th>${a.map(c=>`<td class="m">${md(c)}</td>`).join('')}</tr>`).join('')}</tbody></table><p>${L('Only the signs are different, so each lesson teaches both notations together.','Отличаются только знаки, поэтому в уроке ты учишь сразу обе записи.')}</p></div></div>
+ <h2>${L('Lessons','Уроки')}</h2><div class="les">${W.u.map((u,i)=>{const a=F.filter(f=>f.l.u==i),x=a.filter(f=>lv(f.id)[0]).length,k=a.filter(f=>lv(f.id)[0]>=DONE).length,p=a.reduce((s,f)=>s+Math.min(DONE,lv(f.id)[0]),0)/a.length/DONE*100;return `<div><b>${i+1}</b><div><h3>${tx(u)}</h3><p>${W.l.filter(l=>l.u==i).map(l=>tx(l.n)).join(', ')}</p><div class="bar"><i style="width:${p}%"></i></div></div><span>${k==a.length?L('Remembered','Запомнил'):x?L(`Learned ${x} of ${a.length}`,`Выучил ${x} из ${a.length}`):L(`${a.length} formulas`,`Формул: ${a.length}`)}</span><button class="alt" data-u="${i}" aria-label="${L('Lesson','Урок')} ${i+1}: ${x==a.length?L('again','ещё раз'):L('start','начать')}">${x==a.length?L('Again','Ещё раз'):L('Start','Начать')}</button></div>`}).join('')}</div>
+ <h2>${L('Quiz','Квиз')}</h2><p class="lead">${L('Four kinds of questions, mixed: write the formula, choose the right side, name the law, find the law used in a step.','Четыре вида вопросов вперемешку: запиши формулу, выбери правую часть, назови закон, найди закон, который применили в шаге.')}</p><div class="pills">${[['all',['Both together','Всё вместе']],['l',NT.l],['b',NT.b]].map(([k,t])=>`<button data-sc="${k}" aria-pressed="${qs_==k}">${tx(t)}</button>`).join('')}</div><div class="row"><button class="main" data-lq="0">${L('12 questions','12 вопросов')}</button><button class="alt" data-lq="1">${L('Every formula','Все формулы')} (${F.filter(f=>qs_=='all'||f.n==qs_).length})</button>${S.lq[qs_]!=null?`<span>${L('Best result','Лучший результат')}: ${S.lq[qs_]}%</span>`:''}</div>
+ <details class="why how"${how?' open':''}><summary>${L('Why it works this way','Почему именно так')}</summary><ul><li>${L('<b>Write from memory, do not reread.</b> A review of 242 studies puts self-testing and spaced practice first among ten ways to study.','<b>Вспоминай, а не перечитывай.</b> В обзоре 242 исследований самопроверка и занятия с перерывами — лучшие из десяти способов учиться.')} <a href="https://www.frontiersin.org/articles/10.3389/feduc.2021.581216/full" target="_blank" rel="noopener">${L('Review, 2021','Обзор, 2021')}</a></li><li>${L('<b>Come back after a break.</b> A formula counts as remembered after three correct answers at different times, not three in a row.','<b>Возвращайся после перерыва.</b> Формула считается выученной после трёх верных ответов в разное время, а не трёх подряд.')} <a href="https://journals.sagepub.com/doi/full/10.1177/09637214221100484" target="_blank" rel="noopener">${L('About this method','Об этом методе')}</a></li><li>${L('<b>Learn pairs.</b> By the duality principle from lecture 9 one formula gives the second one.','<b>Учи парами.</b> По принципу двойственности из лекции 9 одна формула даёт вторую.')}</li><li>${L('<b>Mix the laws.</b> In the exam nobody tells you which law to use, so the questions here are mixed too.','<b>Перемешивай законы.</b> На экзамене не скажут, какой закон применять, поэтому и здесь вопросы вперемешку.')}</li></ul></details>`}
+function lend(v,s){const p=s.n?Math.round(s.ok/s.n*100):0,bad=s.bad.map(i=>FB[i]),nx=s.u+1;
+ if(s.k=='q'&&!s.sv){s.sv=1;S.lq[s.sc]=Math.max(S.lq[s.sc]||0,p)}
+ v.innerHTML=`<h1>${{l:L(`Lesson ${nx} is done`,`Урок ${nx} пройден`),r:L('Repetition is done','Повторение закончено'),q:L('Quiz result','Результат квиза')}[s.k]}</h1><p class="score">${s.k=='q'?p+'%':`${s.ok} / ${s.n}`}</p><p class="lead">${s.k=='q'?L(`${s.ok} of ${s.n} correct`,`Верно ${s.ok} из ${s.n}`):L('right at the first try','верно с первого раза')}</p>${s.k=='l'?`<p>${L('Come back in 10 minutes and repeat these formulas. The second repetition is tomorrow.','Вернись через 10 минут и повтори эти формулы. Второе повторение — завтра.')}</p>`:''}${bad.length?`<div class="paper"><h2>${L('Look at these again','Посмотри ещё раз')}</h2><ul class="miss">${bad.map(f=>`<li><b>${tx(f.l.n)}</b>${full(f)}<span>${mt(tx(f.l.h))}</span></li>`).join('')}</ul></div>`:''}<div class="foot">${bad.length&&s.k=='q'?`<button class="main" data-l="bad">${L('Repeat these formulas','Повторить эти формулы')}</button>`:''}${s.k=='l'&&nx<W.u.length?`<button class="main" data-u="${nx}">${L(`Lesson ${nx+1}`,`Урок ${nx+1}`)}</button>`:''}${s.k=='q'?`<button class="alt" data-l="more">${L('New quiz','Новый квиз')}</button>`:''}<button class="alt" data-l="quit">${L('All lessons','Все уроки')}</button></div>`}
+function lcheck(){const s=S.ls,f=FB[s.q[s.c].id];if(!s.tk.length)return;s.st=judge(f,s.tk);if(s.st.r=='ok'||s.st.r=='no')grade(s.st.r=='ok',1)}
+const ldone=()=>S.ls?.st&&['ok','no','idk'].includes(S.ls.st.r),lkey=k=>{const s=S.ls;if(s.tk.length<24)s.tk.push(k);s.st=null};
+function lclick(b){const d=b.dataset,s=S.ls,v=$('v-laws');let foc='',top=1;
+ if(d.u)lesson(+d.u);else if(d.l=='rep'){const a=dueF();repeat(a.length?mix(a).slice(0,15):mix(F.filter(f=>lv(f.id)[0])).sort((a,b)=>lv(a.id)[0]-lv(b.id)[0]).slice(0,15))}
+ else if(d.sc){qs_=d.sc;foc=`[data-sc=${d.sc}]`;top=0}else if(d.lq)lquiz(qs_,+d.lq);else if(d.l=='more')lquiz(s.sc,s.all);
+ else if(d.l=='bad')repeat(s.bad.map(i=>FB[i]));else if(d.l=='quit')S.ls=null;
+ else if(d.l=='next'){s.c++;s.tk=[];s.st=null;foc='.step'}
+ else if(d.key){lkey(d.key);foc=`[data-key="${d.key}"]`;top=0}
+ else if(d.l=='del'){s.tk.pop();s.st=null;foc='[data-l=del]:enabled';top=0}
+ else if(d.l=='idk'){s.st={r:'idk'};grade(false,1);foc='[data-l=next]';top=0}
+ else if(d.l=='check'){lcheck();foc=ldone()?'[data-l=next]':'[data-l=check]';top=0}
+ else if(d.j&&!s.st){const q=s.q[s.c],f=FB[q.id];s.st={r:'mc',p:+d.j};grade(q.o[+d.j]==(q.t=='o'?f.b:f.l.i),0);foc='[data-l=next]';top=0}
+ else return;
+ laws();const e=foc?v.querySelector(foc):null;if(foc=='.step'&&e)e.tabIndex=-1;e?.focus({preventScroll:true});if(top)scrollTo(0,0);else if(foc=='[data-l=next]')e?.scrollIntoView({block:'nearest'});save()}
+document.addEventListener('keydown',e=>{const s=S.ls,q=s&&s.q[s.c];if(view!='laws'||!q||q.t!='b'||ldone()||e.ctrlKey||e.metaKey||e.altKey)return;const a=document.activeElement,f=FB[q.id],b=f.n=='b';
+ if(e.key=='Enter'){if(a.matches('.foot button,.lhead button,header *')||!s.tk.length)return;e.preventDefault();$('v-laws').querySelector('[data-l=check]').click();return}
+ let k={t:'T',f:'F','&':'∧','|':'∨','>':'→','!':'¬','-':'¬','*':b?'·':'∧'}[e.key]||e.key;if(e.key=='Backspace'&&s.tk.length){e.preventDefault();s.tk.pop();s.st=null}else if(keys(f).includes(k))lkey(k);else return;laws();save()});
+setInterval(()=>{if(view=='laws'&&!S.ls&&dueF().length!=seen)laws()},15e3);
 /* map */
 const XY={1:[40,0],8:[84,0],2:[40,1],3:[40,2],4:[26,3],9:[60,3],5:[26,4],6:[16,5],7:[49,5],10:[84,5]},ED=[[1,2],[2,3],[3,4],[3,9],[4,5],[5,6],[5,7],[8,10],[9,10],[4,10]],yy=l=>94-l*17.6;
 function map(){const pc=i=>{const a=B.filter(q=>q.t==i&&!q.x);return a.filter(ok).length/a.length*100};
@@ -152,19 +245,20 @@ function tool(full){const t=S.tool,bad=gcd(mod(t.a),26)!=1,inv=bad?0:[...Array(2
  if(full)$('tool').innerHTML=`<h3 style="margin-top:0">${L('Try a cipher','Попробуй шифр')}</h3><p>${L('For the Caesar cipher take a = 1 and b = k.','Для шифра Цезаря возьми a = 1 и b = k.')}</p><div class="f"><label>${L('Word','Слово')}<input id="tw" value="${esc(t.w)}" maxlength="24" autocomplete="off"></label><label>a<input id="ta" type="number" min="1" max="25" value="${t.a}"></label><label>b<input id="tb" type="number" min="0" max="25" value="${t.b}"></label><label>${L('Action','Действие')}<select id="td"><option value="0">${L('Encrypt','Зашифровать')}</option><option value="1"${t.d?' selected':''}>${L('Decrypt','Расшифровать')}</option></select></label></div><div id="to" aria-live="polite"></div>`;
  const f=x=>t.d?mod(inv*(x-t.b)):mod(t.a*x+t.b);
  $('to').innerHTML=bad?`<p class="out">a = ${t.a}?</p><p>${L('This a has no inverse: gcd(a, 26) must be 1.','У такого a нет обратного: gcd(a, 26) должен быть 1.')}</p>`:`<p class="out">${[...w].map(c=>AL[f(AL.indexOf(c))]).join('')||'…'}</p>${t.d&&w?`<p>${t.a}<sup>−1</sup> ≡ ${inv} (mod 26)</p>`:''}<ol class="m" style="list-style:none;padding:0;margin:0">${[...w].map(c=>{const x=AL.indexOf(c);return `<li>${c} = ${x}: ${t.d?`${inv} · (${x} − ${t.b})`:`${t.a} · ${x} + ${t.b}`} ≡ ${f(x)} → ${AL[f(x)]}</li>`}).join('')}</ol>`}
-const V=[['map','Map','Карта'],['practice','Practice','Вопросы'],['exams','Exams','Экзамены'],['top','Top 50','Топ 50'],['traps','Traps','Ловушки'],['sheet','Cheat sheet','Шпаргалка']];
+const V=[['map','Map','Карта'],['laws','Laws','Законы'],['practice','Practice','Вопросы'],['exams','Exams','Экзамены'],['top','Top 50','Топ 50'],['traps','Traps','Ловушки'],['sheet','Cheat sheet','Шпаргалка']];
 function all(){document.documentElement.lang=S.lang;document.querySelectorAll('[data-lang]').forEach(b=>b.ariaPressed=b.dataset.lang==S.lang);
  $('nav').innerHTML=V.map(([i,e,r])=>`<a href="#${i}">${L(e,r)}</a>`).join('');
  document.querySelectorAll('.stack td').forEach(c=>{const h=c.closest('table').rows[0].cells[c.cellIndex];c.dataset.l=(h.querySelector('.'+S.lang)||h).textContent});
- for(const k in sec)quiz(k);exam();map();tool(1);cur()}
+ for(const k in sec)quiz(k);laws();exam();map();tool(1);cur()}
 let view='map';
 function cur(){document.querySelectorAll('nav a').forEach(a=>{if(a.hash=='#'+view){a.setAttribute('aria-current','page');const n=$('nav');n.scrollLeft=a.offsetLeft-n.offsetLeft-n.clientWidth/2+a.offsetWidth/2}else a.removeAttribute('aria-current')})}
-function route(){const h=location.hash.slice(1);view=V.some(v=>v[0]==h)?h:/^s-\d+$/.test(h)?'sheet':'map';V.forEach(v=>$('v-'+v[0]).hidden=v[0]!=view);cur();if(view=='map')map();center($('v-'+view));if(h.startsWith('s-'))$(h)?.scrollIntoView();else scrollTo(0,0)}
+function route(){const h=location.hash.slice(1);view=V.some(v=>v[0]==h)?h:/^s-\d+$/.test(h)?'sheet':'map';V.forEach(v=>$('v-'+v[0]).hidden=v[0]!=view);cur();if(view=='map')map();if(view=='laws')laws();center($('v-'+view));if(h.startsWith('s-'))$(h)?.scrollIntoView();else scrollTo(0,0)}
 addEventListener('hashchange',route);
 const top_=v=>{const r=v.querySelector('.paper').getBoundingClientRect().top;if(r<100)scrollBy(0,r-190)};
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,v=b.closest('main>div'),k=v&&{'v-practice':'p','v-top':'t','v-traps':'r'}[v.id],x=S.ex;
  if(d.lang){S.lang=d.lang;all()}
  else if(d.go2)location.hash=d.go2;
+ else if(v?.id=='v-laws')return lclick(b);
  else if(d.topic){S.p={f:d.topic,c:0};build('p');quiz('p');location.hash='practice'}
  else if(d.f){const pos=b.parentNode.scrollLeft;S[k]={f:d.f,c:0};build(k);quiz(k);v.querySelector('.pills').scrollLeft=pos}
  else if(d.clear){lists[k].forEach(q=>delete S.ans[q.i]);S[k].c=0;quiz(k)}

@@ -1,0 +1,168 @@
+@ With constants || С константами
+# id | Identity || Тождество
+h Nothing changes: multiply by 1 or add 0, as with ordinary numbers. || Ничего не меняется: умножаем на 1 или прибавляем 0, как с обычными числами.
+w In p ∧ T the second part is already true, so only p decides. || В p ∧ T вторая часть уже истинна, поэтому всё решает p.
+t Identity returns the letter p. Domination returns the constant. || Тождество возвращает букву p. Доминирование возвращает константу.
+l p ∧ T ≡ p ¦ T ¦ F ¦ ¬p
+l p ∨ F ≡ p ¦ F ¦ T ¦ ¬p
+b x · 1 = x ¦ 1 ¦ 0 ¦ ~x~
+b x + 0 = x ¦ 0 ¦ 1 ¦ ~x~
+s F ∨ (p ∧ q) ≡ p ∧ q
+s 1 · (x + y) = x + y
+
+# dom | Domination || Доминирование
+h The constant wins: one T is enough for “or”, one F is enough to break “and”. || Константа побеждает: для «или» хватит одной T, а одна F ломает «и».
+w In p ∨ T one part is true for every p, so the whole formula is always true. || В p ∨ T одна часть истинна при любом p, поэтому вся формула всегда истинна.
+t x + 1 is 1. It is not 2 and not x. || x + 1 равно 1. Это не 2 и не x.
+l p ∨ T ≡ T ¦ p ¦ F ¦ ¬p
+l p ∧ F ≡ F ¦ p ¦ T ¦ ¬p
+b x + 1 = 1 ¦ x ¦ 0 ¦ ~x~
+b x · 0 = 0 ¦ x ¦ 1 ¦ ~x~
+s (p ∧ q) ∨ T ≡ T
+s xy · 0 = 0
+
+# com | Complement (negation) || Дополнение (отрицание)
+h “It rains or it does not rain” is always true. “It rains and it does not rain” is never true. || «Дождь идёт или не идёт» верно всегда. «Дождь идёт и не идёт» не бывает никогда.
+w One of p and ¬p is true and the other is false. For “or” this gives T, for “and” it gives F. || Из p и ¬p одно истинно, другое ложно. Для «или» это даёт T, для «и» даёт F.
+t “Or” gives T, “and” gives F. The answer is a constant, there is no letter in it. || «Или» даёт T, «и» даёт F. Ответ — константа, буквы в нём нет.
+l p ∨ ¬p ≡ T ¦ F ¦ p ¦ ¬p
+l p ∧ ¬p ≡ F ¦ T ¦ p ¦ ¬p
+b x + ~x~ = 1 ¦ 0 ¦ x ¦ ~x~
+b x · ~x~ = 0 ¦ 1 ¦ x ¦ ~x~
+s (p ∧ ¬p) ∨ (p ∧ q) ≡ F ∨ (p ∧ q)
+s x(y + ~y~) = x · 1
+
+@ One letter || Одна буква
+# ide | Idempotent || Идемпотентность
+h Saying “yes” twice is still “yes”. There is no 2x and no x^2 here. || Сказать «да» два раза — это всё равно «да». Здесь нет 2x и x^2.
+w Both parts always have the same value, so the second one adds nothing. || Обе части всегда одинаковы, поэтому вторая ничего не добавляет.
+t x + x is x, not 1 and not 0. || x + x равно x, а не 1 и не 0.
+l p ∨ p ≡ p ¦ T ¦ F ¦ ¬p
+l p ∧ p ≡ p ¦ T ¦ F ¦ ¬p
+b x + x = x ¦ 1 ¦ 0 ¦ ~x~
+b x · x = x ¦ 1 ¦ 0 ¦ ~x~
+s (p ∨ q) ∧ (p ∨ q) ≡ p ∨ q
+s xy + xy = xy
+
+# dn | Double negation || Двойное отрицание
+h Flip a switch twice and it is back where it was. || Щёлкни выключателем два раза, и он вернётся на место.
+w The first “not” changes the value, the second one changes it back. || Первое «не» меняет значение, второе меняет его обратно.
+t Only two negations in a row cancel: ¬(¬p ∨ q) is not p ∨ q. || Сокращаются только два отрицания подряд: ¬(¬p ∨ q) — это не p ∨ q.
+l ¬¬p ≡ p ¦ ¬p ¦ T ¦ F
+b ~~x~~ = x ¦ ~x~ ¦ 1 ¦ 0
+s ¬p ∨ ¬¬q ≡ ¬p ∨ q
+s ~~x~~ + ~y~ = x + ~y~
+
+# abs | Absorption || Поглощение
+h The single letter eats the bracket: the same letter is inside, and the two signs are different. || Одинокая буква съедает скобку: внутри есть та же буква, а знаки разные.
+w If p is true, the left side is true. If p is false, p ∧ q is false too. So q never matters. || Если p истинно, левая часть истинна. Если p ложно, то и p ∧ q ложно. Значит, q ни на что не влияет.
+t The letter that stays is the one outside the bracket, not q. || Остаётся буква, которая стоит снаружи, а не q.
+l p ∨ (p ∧ q) ≡ p ¦ q ¦ p ∨ q ¦ p ∧ q
+l p ∧ (p ∨ q) ≡ p ¦ q ¦ p ∨ q ¦ p ∧ q
+b x + xy = x ¦ y ¦ x + y ¦ xy
+b x(x + y) = x ¦ y ¦ x + y ¦ xy
+s (p ∨ q) ∧ ((p ∨ q) ∨ r) ≡ p ∨ q
+s yz + xyz = yz
+
+@ Brackets and order || Скобки и порядок
+# cmt | Commutative || Переместительный
+h Letters change places, the sign stays. || Буквы меняются местами, знак остаётся.
+w “p and q” needs both parts to be true. The order is not important. || «p и q» требует, чтобы обе части были истинны. Порядок не важен.
+t This does not work for the arrow: p → q is not q → p. || Для стрелки это не работает: p → q — это не q → p.
+l! p ∨ q ≡ q ∨ p ¦ q ∧ p ¦ ¬q ∨ ¬p ¦ ¬q ∨ p
+l! p ∧ q ≡ q ∧ p ¦ q ∨ p ¦ ¬q ∧ ¬p ¦ ¬q ∧ p
+b! x + y = y + x ¦ yx ¦ ~y~ + ~x~ ¦ ~y~ + x
+b! xy = yx ¦ y + x ¦ ~y~ · ~x~ ¦ ~y~x
+s (p ∧ q) ∨ r ≡ r ∨ (p ∧ q)
+s ~x~y + z = z + ~x~y
+
+# ass | Associative || Сочетательный
+h The letters stay in place, only the bracket moves. Both signs are the same. || Буквы стоят на месте, двигается только скобка. Оба знака одинаковые.
+w One true part is enough for a chain of “or”, so it does not matter which pair you take first. || Для цепочки «или» хватит одной истинной части, поэтому неважно, какую пару брать первой.
+t It needs two equal signs. With ∨ and ∧ together the bracket cannot move. || Нужны два одинаковых знака. Если есть и ∨, и ∧, скобку двигать нельзя.
+l! (p ∨ q) ∨ r ≡ p ∨ (q ∨ r) ¦ p ∨ (q ∧ r) ¦ p ∧ (q ∨ r) ¦ (p ∨ q) ∧ r
+l! (p ∧ q) ∧ r ≡ p ∧ (q ∧ r) ¦ p ∧ (q ∨ r) ¦ p ∨ (q ∧ r) ¦ (p ∧ q) ∨ r
+b! (x + y) + z = x + (y + z) ¦ x + yz ¦ x(y + z) ¦ (x + y)z
+b! (xy)z = x(yz) ¦ x(y + z) ¦ x + yz ¦ xy + z
+s ¬p ∨ (¬q ∨ r) ≡ (¬p ∨ ¬q) ∨ r
+s ~x~ + (y + z) = (~x~ + y) + z
+
+# dis | Distributive || Распределительный
+h The letter outside visits every letter inside and takes its own sign with it. The inner sign goes to the middle. || Буква снаружи заходит к каждой букве внутри со своим знаком. Внутренний знак встаёт посередине.
+w “Tea, and milk or sugar” means “tea and milk, or tea and sugar”. || «Чай, а к нему молоко или сахар» — это «чай и молоко или чай и сахар».
+t x + yz = (x + y)(x + z) looks strange, because it is false for ordinary numbers. Here it is true. || x + yz = (x + y)(x + z) выглядит странно, потому что для обычных чисел это неверно. Здесь верно.
+l p ∧ (q ∨ r) ≡ (p ∧ q) ∨ (p ∧ r) ¦ (p ∨ q) ∧ (p ∨ r) ¦ (p ∧ q) ∨ r ¦ (p ∧ q) ∧ (p ∧ r)
+l p ∨ (q ∧ r) ≡ (p ∨ q) ∧ (p ∨ r) ¦ (p ∧ q) ∨ (p ∧ r) ¦ (p ∨ q) ∧ r ¦ (p ∨ q) ∨ (p ∨ r)
+b x(y + z) = xy + xz ¦ (x + y)(x + z) ¦ xy + z ¦ xyz
+b x + yz = (x + y)(x + z) ¦ xy + xz ¦ (x + y)z ¦ x + y + z
+s p ∧ (¬p ∨ q) ≡ (p ∧ ¬p) ∨ (p ∧ q)
+s x + ~x~y = (x + ~x~)(x + y)
+s xy + x~y~ = x(y + ~y~)
+
+@ De Morgan and the arrow || Де Морган и стрелка
+# dm | De Morgan || Де Морган
+h Break the bar, change the sign. || Рви черту, меняй знак.
+w “Not (tea and coffee)” means that at least one of them is missing: no tea or no coffee. || «Не (чай и кофе)» значит, что хотя бы одного нет: нет чая или нет кофе.
+t The sign must change. ¬(p ∧ q) is not ¬p ∧ ¬q. || Знак обязательно меняется. ¬(p ∧ q) — это не ¬p ∧ ¬q.
+l ¬(p ∧ q) ≡ ¬p ∨ ¬q ¦ ¬p ∧ ¬q ¦ ¬p ∨ q ¦ p ∨ q
+l ¬(p ∨ q) ≡ ¬p ∧ ¬q ¦ ¬p ∨ ¬q ¦ ¬p ∧ q ¦ p ∧ q
+b ~xy~ = ~x~ + ~y~ ¦ ~x~ · ~y~ ¦ ~x~ + y ¦ x + y
+b ~x + y~ = ~x~ · ~y~ ¦ ~x~ + ~y~ ¦ ~x~y ¦ xy
+s ¬(p ∧ ¬q) ≡ ¬p ∨ ¬¬q
+s (¬p ∨ ¬q) ∨ r ≡ ¬(p ∧ q) ∨ r
+s ~x + yz~ = ~x~ · ~yz~
+
+# imp | Implication || Импликация
+h Negate the first part, turn the arrow into “or”. || Первую часть отрицай, стрелку замени на «или».
+w “If you are late, you pay” means “you are not late, or you pay”. || «Если опоздал, платишь» значит «не опоздал или платишь».
+t Negate only the first part. The second one does not change. || Отрицаем только первую часть. Вторая не меняется.
+l p → q ≡ ¬p ∨ q ¦ p ∨ ¬q ¦ ¬p ∧ q ¦ ¬p ∨ ¬q
+s p → (q → r) ≡ ¬p ∨ (q → r)
+s ¬(p ∧ q) ∨ r ≡ (p ∧ q) → r
+
+# nim | Negation of an implication || Отрицание импликации
+h A broken promise: the condition happened, the result did not. || Нарушенное обещание: условие выполнено, а результата нет.
+w p → q is false in one case only: p is true and q is false. || p → q ложно только в одном случае: p истинно, а q ложно.
+t There is no arrow in the answer, and the sign is “and”. || В ответе нет стрелки, а знак — «и».
+l ¬(p → q) ≡ p ∧ ¬q ¦ ¬p ∧ q ¦ ¬p → ¬q ¦ p ∨ ¬q
+s ¬((p ∧ q) → r) ≡ (p ∧ q) ∧ ¬r
+
+@ More about the arrow || Ещё о стрелке
+# con | Contrapositive || Контрапозиция
+h Swap the parts and negate both. || Поменяй части местами и отрицай обе.
+w “If it rains, the street is wet.” The street is dry, so it does not rain. || «Если идёт дождь, улица мокрая». Улица сухая, значит, дождя нет.
+t You need both actions. Only swapping gives the converse q → p, and it means something else. || Нужны оба действия. Если только поменять местами, получится q → p, а это другое утверждение.
+l p → q ≡ ¬q → ¬p ¦ ¬p → ¬q ¦ q → p ¦ q → ¬p
+s (p ∧ q) → r ≡ ¬r → ¬(p ∧ q)
+s ¬q → ¬r ≡ r → q
+
+# bic | Biconditional || Эквиваленция
+h A two-way road: there and back. || Дорога в обе стороны: туда и обратно.
+w p ↔ q is true when both values are equal. Then both arrows are true. || p ↔ q истинно, когда значения одинаковы. Тогда истинны обе стрелки.
+t The two arrows are joined by “and”, not by “or”. || Две стрелки соединяет «и», а не «или».
+l p ↔ q ≡ (p → q) ∧ (q → p) ¦ (p → q) ∨ (q → p) ¦ (p → q) ∧ (p → q) ¦ (p ∨ q) ∧ (q ∨ p)
+s ¬p ↔ r ≡ (¬p → r) ∧ (r → ¬p)
+
+# exp | Exportation || Экспортация
+h Two conditions one after another are the same as both conditions together. || Два условия подряд — это то же самое, что оба условия вместе.
+w “If it is Monday, then if it rains, I stay home” means “if it is Monday and it rains, I stay home”. || «Если понедельник, то если дождь, я дома» значит «если понедельник и дождь, я дома».
+t The two conditions are joined by “and”. This formula was in your variant. || Два условия соединяет «и». Эта формула была в твоём варианте.
+l p → (q → r) ≡ (p ∧ q) → r ¦ (p ∨ q) → r ¦ (p → q) → r ¦ (p ∧ q) ∧ r
+s ¬p → (q → r) ≡ (¬p ∧ q) → r
+
+@ Simplifying and XOR || Упрощение и XOR
+# red | Removing the opposite || Удаление противоположного
+h The single letter removes its own opposite from the bracket. The rest stays. || Одинокая буква убирает из скобки своё отрицание. Остальное остаётся.
+w Distributive law first: (x + ~x~)(x + y). The first bracket is 1, so x + y is left. || Сначала распределительный закон: (x + ~x~)(x + y). Первая скобка равна 1, остаётся x + y.
+t Do not mix it with absorption. There the letter is the same, here it is the opposite one. || Не путай с поглощением. Там буква такая же, здесь противоположная.
+l p ∨ (¬p ∧ q) ≡ p ∨ q ¦ p ¦ q ¦ p ∧ q
+l p ∧ (¬p ∨ q) ≡ p ∧ q ¦ p ¦ q ¦ p ∨ q
+b x + ~x~y = x + y ¦ x ¦ y ¦ xy
+b x(~x~ + y) = xy ¦ x ¦ y ¦ x + y
+
+# xor | XOR (exclusive or) || XOR (исключающее или)
+h Exactly one: the first without the second, or the second without the first. || Ровно один: первый без второго или второй без первого.
+w XOR is true only when the two values are different. || XOR истинно, только когда значения разные.
+t xy + ~x~ · ~y~ is the opposite: it is 1 when the values are equal. || xy + ~x~ · ~y~ — это наоборот: 1, когда значения одинаковы.
+l p ⊕ q ≡ (p ∧ ¬q) ∨ (¬p ∧ q) ¦ (p ∧ q) ∨ (¬p ∧ ¬q) ¦ p ∨ q ¦ ¬p ∧ ¬q
+b x ⊕ y = x~y~ + ~x~y ¦ xy + ~x~ · ~y~ ¦ x + y ¦ ~x~ · ~y~

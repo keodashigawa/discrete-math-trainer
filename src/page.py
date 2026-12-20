@@ -3,11 +3,14 @@ from math import gcd
 from lib import AL
 def mk(s):
     s=html.escape(s,quote=False)
+    s=re.sub(r'~~([^~]+)~~',r'<u class="dd"><u>\1</u></u>',s)
     s=re.sub(r'~([^~]*)~',r'<u>\1</u>',s)
     s=re.sub(r'\^\{([^}]*)\}|\^(−?\d+|[A-Za-z+])',lambda m:f'<sup>{m[1] or m[2]}</sup>',s)
     return re.sub(r'_\{([^}]*)\}|_(\d+|[A-Za-z])',lambda m:f'<sub>{m[1] or m[2]}</sub>',s)
 def two(v): p=[x.strip() for x in v.split(' || ')];assert len(p)<3,v;return p if len(p)==2 else [p[0]]*2
-def cell(s): return mk(s).replace('; ',';<br>') if '≡' in s or '=' in s else mk(s)
+def cell(s):
+    t=mk(s).replace('; ',';<br>') if '≡' in s or '=' in s else mk(s)
+    return f'<span class="m">{t}</span>' if re.search('[∧∨≡]',s) and not re.search('[а-яё]|[a-z]{3}',s) else t
 def both(tag,v,attr=''):
     a,b=two(v)
     if tag=='td': return f'<td{attr}>'+(cell(a) if a==b else f'<span class="en">{cell(a)}</span><span class="ru">{cell(b)}</span>')+'</td>'
@@ -37,6 +40,7 @@ for l in open('sheet.txt',encoding='utf8').read().split('\n'):
         if v.startswith('De Morgan || Де Морган:'): r=v.split(': ',1)[1];v2=f'De Morgan: {r} || Де Морган: {r}'
         ul=(t,(ul[1] if ul else '')+both('li',v2))
     elif l=='@inv': close();out.append(both('h3','Inverses modulo 26 (top: a, bottom: its inverse) || Обратные по модулю 26 (сверху a, снизу обратное)')+inv)
+    elif l=='@laws': close();out.append('<p><button class="main" data-go2="laws">'+both('span','Learn these laws by heart || Выучить эти законы наизусть').replace('<span><span','<span><span')+'</button></p>')
     elif l=='@tool': close();out.append('<div id="tool"></div>')
     else: raise SystemExit(l)
 close();out.append('</section>')
@@ -50,7 +54,7 @@ tab='<div class="tw"><table class="stack"><thead><tr>'+''.join(both('th',x) for 
 Q=json.load(open('questions.json'))
 J=lambda o:json.dumps(o,ensure_ascii=False,separators=(',',':')).replace('</','<\\/').replace('<!--','<\\!--')
 p=open('page.html',encoding='utf8').read()
-for a,b in {'__SHEET__':''.join(out),'__TOC__':''.join(f'<a href="#s-{i+1}">'+both('span',t).replace('<span><span','<span><span')+'</a>' for i,t in enumerate(toc)),'__TABLE__':tab,'__TOPICS__':J([[t['i'],*t['n']] for t in T]),'__DATA__':J(Q)}.items(): assert a in p;p=p.replace(a,b)
+for a,b in {'__SHEET__':''.join(out),'__TOC__':''.join(f'<a href="#s-{i+1}">'+both('span',t).replace('<span><span','<span><span')+'</a>' for i,t in enumerate(toc)),'__TABLE__':tab,'__TOPICS__':J([[t['i'],*t['n']] for t in T]),'__DATA__':J(Q),'__LAWS__':J(json.load(open('laws.json',encoding='utf8')))}.items(): assert a in p;p=p.replace(a,b)
 import colorsys
 def red(h):
     h=h.lstrip('#');h=''.join(c*2 for c in h) if len(h)==3 else h;r,g,b=[int(h[i:i+2],16)/255 for i in (0,2,4)];H,L,S=colorsys.rgb_to_hls(r,g,b);return S>.25 and .12<L<.92 and (H*360<18 or H*360>325)
